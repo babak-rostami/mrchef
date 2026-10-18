@@ -28,6 +28,17 @@ class CommentFactory extends Factory
     }
 
     /**
+     * کامنتِ اصلی روی یه رسپیِ مشخص (به‌جای ساختن یه رسپیِ تازه برای هر کامنت).
+     */
+    public function onRecipe(Recipe $recipe): static
+    {
+        return $this->state(fn() => [
+            'commentable_id' => $recipe->id,
+            'commentable_type' => Recipe::class,
+        ]);
+    }
+
+    /**
      * یه پاسخِ مستقیم به یه کامنتِ مشخص. طبق ساختارِ مسطحِ پاسخ‌ها
      * (نگاه کن به docs/comments-system.md)، یه پاسخ اصلاً commentable_*
      * نداره — فقط parent_id داره.

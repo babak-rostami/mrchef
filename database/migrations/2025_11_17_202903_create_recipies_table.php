@@ -19,6 +19,8 @@ return new class extends Migration
             $table->string('slug')->unique()->index();
             $table->text('description');
             $table->text('body');
+            $table->string('display_title')->nullable();
+            $table->string('display_body')->nullable();
             $table->string('image')->nullable();
             $table->string('aparat_url')->nullable();
             $table->tinyInteger('status')->default(1);

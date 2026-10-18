@@ -11,10 +11,20 @@
 
 @section('content')
 
-    <x-partials.breadcrumb panel="user" page="{{ $recipe->title }}" :parents="[
-            ['url' => route('recipes.index'), 'title' => 'رسپی ها'],
-            ['url' => route('recipes.index', $recipe->category->slug), 'title' => $recipe->category->name],
-        ]" />
+    {{-- category_id nullable ئه و با حذف دسته‌بندی null میشه؛ قبلاً
+        $recipe->category->slug روی چنین رسپی‌ای کل صفحه رو با خطای ۵۰۰ می‌ترکوند --}}
+    @php
+        $breadcrumbParents = [['url' => route('recipes.index'), 'title' => 'رسپی ها']];
+
+        if ($recipe->category) {
+            $breadcrumbParents[] = [
+                'url' => route('recipes.index', $recipe->category->slug),
+                'title' => $recipe->category->name,
+            ];
+        }
+    @endphp
+
+    <x-partials.breadcrumb panel="user" page="{{ $recipe->title }}" :parents="$breadcrumbParents" />
 
     <!-- container -->
     <div class="px-3 md:p-0 md:mx-8 lg:mx-44">
@@ -60,21 +70,15 @@
 
             {{-- dl/dt/dd برای جفت‌های برچسب/مقدار، معنایی‌ترین تگ HTML برای این نوع داده‌ست --}}
             <dl class="grid grid-cols-3 text-center mt-4 gap-2">
-                <div
-                    class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2
-                                                                                                hover:translate-y-2 duration-300">
+                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
                     <dt class="font-extrabold text-[18px]">آماده سازی</dt>
                     <dd>{{ $recipe->time_prepare }} دقیقه</dd>
                 </div>
-                <div
-                    class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2
-                                                                                                hover:translate-y-2 duration-300">
+                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
                     <dt class="font-extrabold text-[18px]">زمان کل</dt>
                     <dd>{{ $recipe->time_cook }} دقیقه</dd>
                 </div>
-                <div
-                    class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2
-                                                                                                hover:translate-y-2 duration-300">
+                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
                     <dt class="font-extrabold text-[18px]">تعداد نفرات</dt>
                     <dd>{{ $recipe->servings }} نفر</dd>
                 </div>

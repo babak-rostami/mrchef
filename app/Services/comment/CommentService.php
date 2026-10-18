@@ -7,7 +7,7 @@ use App\Models\Comment;
 use App\Models\Recipe;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use InvalidArgumentException;
+use Illuminate\Validation\ValidationException;
 
 class CommentService
 {
@@ -79,12 +79,17 @@ class CommentService
      * مدل commentable رو از روی اسم صفحه پیدا می‌کنه.
      * برای اضافه کردن کامنت به یه بخش جدید (مثلاً محصولات)، فقط یه خط
      * اینجا اضافه کن — کنترلر، جاوااسکریپت و بلید دست‌نخورده می‌مونن.
+     *
+     * اسم صفحه از ورودی کاربر میاد (ثبت کامنت و «نمایش نظرات بیشتر»)، پس اسم
+     * ناشناخته یه خطای اعتبارسنجی (۴۲۲) حساب میشه، نه یه exception که ۵۰۰ بده.
      */
     private function getModelByPage(string $page, int $id): Model
     {
         return match ($page) {
             'recipe' => Recipe::findOrFail($id),
-            default => throw new InvalidArgumentException("کامنت برای صفحه‌ی «{$page}» پشتیبانی نمیشه."),
+            default => throw ValidationException::withMessages([
+                'object_page' => ["کامنت برای صفحه‌ی «{$page}» پشتیبانی نمیشه."],
+            ]),
         };
     }
 

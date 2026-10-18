@@ -23,8 +23,11 @@ class StoreRequest extends FormRequest
     {
         return [
             'body' => ['required', 'string'],
-            'object_page' => ['string'],
-            'object_id' => ['integer'],
+            // کامنت اصلی (بدون comment_id) باید بگه مال کدوم صفحه/آبجکته. قبلاً این‌ها
+            // اجباری نبودن و نبودشون یه TypeError (خطای ۵۰۰) توی CommentService میساخت.
+            // پاسخ‌ها فقط comment_id دارن و به این دو نیازی ندارن.
+            'object_page' => ['required_without:comment_id', 'string'],
+            'object_id' => ['required_without:comment_id', 'integer'],
             'comment_id' => ['nullable', 'exists:comments,id'],
             'parent_id' => ['nullable', 'exists:comments,id'],
             'reply_id' => ['nullable', 'exists:comments,id'],

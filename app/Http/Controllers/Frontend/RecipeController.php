@@ -42,6 +42,15 @@ class RecipeController extends Controller
 
     public function show(Request $request, Recipe $recipe): View
     {
+        // رسپی منتشرنشده (پیش‌نویس / در انتظار تایید) فقط برای ادمین قابل مشاهده‌ست:
+        // لینک «مشاهده» توی لیست مدیریت رسپی‌ها همین صفحه رو باز می‌کنه و ادمین باید
+        // بتونه پیش از انتشار ببیندش. قبلاً هر کسی با آدرس مستقیم می‌دیدش.
+        $isPublished = (int) $recipe->status === Recipe::STATUS_PUBLISHED;
+
+        if (! $isPublished && ! auth('user')->user()?->hasRole('admin')) {
+            abort(404);
+        }
+
         $ingredients = $recipe->ingredientsWithUnit;
         [$comments, $hasMoreComments] = $this->commentService->getTopLevelComments('recipe', $recipe->id);
         $recipeSchema = RecipeSchema::build($recipe, $ingredients);

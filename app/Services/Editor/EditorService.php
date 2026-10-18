@@ -5,6 +5,7 @@ namespace App\Services\Editor;
 use App\Models\CkeditorImage;
 use App\Services\ImageUploadService;
 use DOMDocument;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -42,7 +43,12 @@ class EditorService
     public function sync(Model $editorable, string $field): void
     {
         if (! $editorable->{$field}) {
-            return; // فیلد خالیه، چیزی برای پردازش نیست
+            // محتوا خالیه (مثلاً ادمین کل متن ادیتور رو پاک کرده). هر عکسی که قبلاً
+            // به این فیلد وصل بوده دیگه جایی استفاده نمیشه؛ قبلاً اینجا فقط return
+            // می‌شد و این عکس‌ها برای همیشه روی دیسک و دیتابیس یتیم می‌موندن.
+            $this->deleteRemovedImages($editorable, $field, new EloquentCollection());
+
+            return;
         }
 
         $uploadPath = $this->uploadPath($editorable, $field);
@@ -154,8 +160,11 @@ class EditorService
         libxml_use_internal_errors(true);
 
         $dom = new DOMDocument();
+        // mb_convert_encoding(..., 'HTML-ENTITIES') از PHP 8.2 deprecated شده؛
+        // mb_encode_numericentity همون کار (تبدیل کاراکترهای غیر ASCII به entity
+        // تا loadHTML فارسی رو خراب نکنه) رو بدون deprecation انجام میده.
         $dom->loadHTML(
-            mb_convert_encoding($html, 'HTML-ENTITIES', 'UTF-8')
+            mb_encode_numericentity($html, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8')
         );
 
         libxml_clear_errors();

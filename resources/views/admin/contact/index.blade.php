@@ -20,7 +20,7 @@
         @else
             <x-partials.table.index id="contacts" :columns="[
                     ['key' => 'id', 'label' => 'id', 'sortable' => true],
-                    ['key' => 'status', 'label' => 'وضعیت', 'view' => 'admin.contact.part.table.status'],
+                    ['key' => 'is_read', 'label' => 'وضعیت', 'view' => 'admin.contact.part.table.status'],
                     ['key' => 'name', 'label' => 'نام', 'sortable' => true, 'searchable' => true],
                     ['key' => 'body', 'label' => 'متن پیام', 'searchable' => true, 'view' => 'admin.contact.part.table.body'],
                     ['key' => 'created_at', 'label' => 'تاریخ', 'sortable' => true],

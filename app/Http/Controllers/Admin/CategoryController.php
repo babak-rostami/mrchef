@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\category\StoreRequest;
-use App\Http\Requests\Category\UpdateRequest;
+use App\Http\Requests\category\UpdateRequest;
 use App\Models\Category;
 use App\Services\ckeditor\CkeditorService;
 use App\Services\ImageUploadService;
@@ -60,7 +60,8 @@ class CategoryController extends Controller
     {
         $category = Category::where('slug', $slug)->first();
         if (!isset($category)) {
-            return redirect()->route('admin.category.index', 'دسته بندی یافت نشد');
+            // قبلاً پیام به‌جای flash، به‌عنوان پارامتر روت پاس داده میشد و هیچ خطایی نشون داده نمیشد
+            return redirect()->route('admin.category.index')->with('error', 'دسته بندی یافت نشد');
         }
         $data = $request->validated();
 

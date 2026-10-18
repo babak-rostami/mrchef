@@ -48,7 +48,7 @@ class Recipe extends Model
      */
     public const SITEMAP_CHUNK_SIZE = 1000;
 
-    protected $fillable = ['category_id', 'user_id', 'title', 'slug', 'description', 'body', 'status', 'image', 'time_prepare', 'time_cook', 'servings', 'aparat_url'];
+    protected $fillable = ['category_id', 'user_id', 'title', 'slug', 'description', 'body', 'status', 'image', 'time_prepare', 'time_cook', 'servings', 'aparat_url', 'display_title', 'display_body'];
 
     protected static function elasticsearchProperties(): array
     {
@@ -156,5 +156,10 @@ class Recipe extends Model
     public function getSitemapChunkAttribute(): int
     {
         return intdiv($this->id - 1, self::SITEMAP_CHUNK_SIZE) + 1;
+    }
+
+    public function getTotalTimeAttribute()
+    {
+        return $this->time_cook + $this->time_prepare . ' دقیقه';
     }
 }

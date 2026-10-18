@@ -35,6 +35,14 @@ class RecipeObserver
             $editorImage->delete();
         }
 
+        // کامنت‌ها با رابطه‌ی polymorphic به رسپی وصلن و FK ندارن، پس حذف رسپی
+        // خودش پاکشون نمی‌کرد و کامنت‌های یتیم می‌موندن. این‌جا با Eloquent حذفشون
+        // می‌کنیم تا CommentObserver عکس‌های ادیتورشون رو هم پاک کنه؛ پاسخ‌ها و
+        // لایک/دیس‌لایک‌ها با cascade دیتابیس خودشون میرن.
+        foreach ($recipe->comments()->get() as $comment) {
+            $comment->delete();
+        }
+
         $this->forgetSitemapCache($recipe);
     }
 

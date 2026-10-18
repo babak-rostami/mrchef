@@ -80,6 +80,15 @@
                     placeholder="توضیح کوتاه درباره رسپی ..." msg="یک توضیح کوتاه جذاب برای ابتدای مقاله بنویس"
                     :required="true" :roles="['min-len' => 25]" :value="$recipe->description" />
 
+                {{-- display_title --}}
+                <x-form.edit.input name="display_title" id="display_title" title="عنوان پیشنهادی"
+                    placeholder="قرمه سبزی مامان معصومه" msg="توی بقیه صفحات سایت این عنوان نمایش داده میشه"
+                    :roles="['min-len' => 10, 'max-len' => 55]" :value="$recipe->display_title" />
+
+                {{-- display_body --}}
+                <x-form.edit.input name="display_body" id="display_body" title="عنوان پیشنهادی"
+                    placeholder="عطرش کل محله رو برداشته" msg="یه متن کوتاه جذب کننده" :roles="['min-len' => 10, 'max-len' => 55]" :value="$recipe->display_body" />
+
                 {{-- body CKEDITOR --}}
                 <x-form.edit.ckeditor title="طرز پخت" name="body" id="body" placeholder="طرز پخت رو کامل‌ و با جزئیات بنویس"
                     msg="در این قسمت طرز پخت رو کامل‌ و با جزئیات بنویس" :required="true" :value="$recipe->body" />

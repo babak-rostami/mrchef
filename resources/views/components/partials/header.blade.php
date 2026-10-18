@@ -13,27 +13,27 @@
         {{-- Center Menu --}}
         <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
 
-            <li>
-                <a href="{{ route('recipes.index') }}" class="text-gray-600 hover:text-emerald-600 transition">
+            <li class="hover:scale-105">
+                <a href="{{ route('recipes.index') }}" class="text-gray-600 hover:text-emerald-600">
                     رسپی‌ها
                 </a>
             </li>
 
-            <li>
-                <a href="{{ route('about') }}" class="text-gray-600 hover:text-emerald-600 transition">
+            <li class="hover:scale-105">
+                <a href="{{ route('about') }}" class="text-gray-600 hover:text-emerald-600">
                     درباره ما
                 </a>
             </li>
 
-            <li>
-                <a href="{{ route('contact.show') }}" class="text-gray-600 hover:text-emerald-600 transition">
+            <li class="hover:scale-105">
+                <a href="{{ route('contact.show') }}" class="text-gray-600 hover:text-emerald-600">
                     تماس با ما
                 </a>
             </li>
 
             <li>
                 <button onclick="openModal('main-search')" type="button"
-                    class="flex items-center gap-1 text-gray-600 hover:text-emerald-600 transition cursor-pointer">
+                    class="flex items-center gap-1 text-gray-600 hover:text-emerald-600 hover:scale-105 cursor-pointer">
                     جستجو
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                         aria-hidden="true">
@@ -81,7 +81,7 @@
                     <form action="{{ route('logout') }}" method="post">
                         @csrf
                         <button class="w-full text-right px-3 py-2 rounded-lg
-                                               text-red-500 hover:bg-red-50 transition cursor-pointer">
+                                                   text-red-500 hover:bg-red-50 transition cursor-pointer">
                             خروج از حساب
                         </button>
                     </form>

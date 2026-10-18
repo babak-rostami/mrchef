@@ -24,6 +24,8 @@ class StoreRequest extends FormRequest
         return [
             'category_id'    => ['required', 'exists:categories,id'],
             'title'          => ['required', 'string', 'min:15', 'max:55'],
+            'display_title'  => ['nullable', 'string', 'min:10', 'max:55'],
+            'display_body'   => ['nullable', 'string', 'min:10', 'max:55'],
             'slug'           => ['required', 'string', 'min:15', 'max:55', 'unique:recipes,slug'],
             'description'    => ['required', 'string', 'min:25'],
             'body'           => ['required', 'string'],
@@ -45,6 +47,12 @@ class StoreRequest extends FormRequest
             'title.required'       => 'عنوان الزامی است.',
             'title.min'            => 'عنوان نمی‌تواند کمتر از 15 کاراکتر باشد.',
             'title.max'            => 'عنوان نمی‌تواند بیشتر از 55 کاراکتر باشد.',
+
+            'display_title.min'    => 'عنوان پیشنهادی نمی‌تواند کمتر از 10 کاراکتر باشد.',
+            'display_title.max'    => 'عنوان پیشنهادی نمی‌تواند بیشتر از 55 کاراکتر باشد.',
+
+            'display_body.min'    => 'توضیح پیشنهادی نمی‌تواند کمتر از 10 کاراکتر باشد.',
+            'display_body.max'    => 'توضیح پیشنهادی نمی‌تواند بیشتر از 55 کاراکتر باشد.',
 
             'slug.required'        => 'اسلاگ الزامی است.',
             'slug.min'             => 'اسلاگ نمی‌تواند کمتر از 15 کاراکتر باشد.',

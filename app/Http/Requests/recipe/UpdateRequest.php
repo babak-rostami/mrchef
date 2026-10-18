@@ -24,6 +24,8 @@ class UpdateRequest extends FormRequest
         return [
             'category_id'    => ['nullable', 'exists:categories,id'],
             'title'          => ['required', 'string', 'min:15', 'max:55'],
+            'display_title'  => ['nullable', 'string', 'min:10', 'max:55'],
+            'display_body'   => ['nullable', 'string', 'min:10', 'max:55'],
             'description'    => ['required', 'string', 'min:25'],
             'body'           => ['required', 'string'],
             'status'         => ['nullable', 'integer'],
