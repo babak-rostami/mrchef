@@ -16,7 +16,7 @@
 
     {{-- Delete --}}
 
-    {{-- <button class="text-red-500 hover:text-red-800 cursor-pointer flex items-center gap-1"
+    <button class="text-red-500 hover:text-red-800 cursor-pointer flex items-center gap-1"
         onclick="openModal('deleteCategory-{{ $row->id }}')">
         <i class="fa fa-trash"></i>
         <span class="hidden md:inline">حذف</span>
@@ -47,6 +47,6 @@
                 </button>
             </div>
         </form>
-    </x-modal> --}}
+    </x-modal>
 
 </div>

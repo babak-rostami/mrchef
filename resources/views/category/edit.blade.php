@@ -45,6 +45,12 @@
                     itemsName="name" :value="$category->parent_id" default="دسته بندی پدر ندارد" />
 
                 <div class="md:col-span-2 gap-4 mt-2">
+                    {{-- TITLE --}}
+                    <x-form.edit.input name="title" id="title" title="عنوان صفحه دسته بندی"
+                        placeholder="مثال: طرز تهیه انواع کیک" :required="true" msg="حداکثر 40 کاراکتر برای سئو بهتر"
+                        :roles="['max-len' => 40]" :value="$category->title" />
+
+
                     {{-- DESCRIPTION --}}
                     <x-form.edit.textarea title="توضیحات" name="description" id="description"
                         placeholder="توضیح درباره دسته بندی ..." msg="یک توضیح برای دسته بندی بنویسید" :required="true"

@@ -47,6 +47,10 @@
                         :items="$categories" itemsName="name" />
 
                     <div class="md:col-span-2 space-y-4">
+                        {{-- Title --}}
+                        <x-form.create.input name="title" id="title" title="عنوان صفحه دسته بندی" placeholder="مثال: طرز تهیه انواع کیک"
+                            :required="true" msg="حداکثر 40 کاراکتر" :roles="['min-len' => 2, 'max-len' => 40]" />
+
                         {{-- DESCRIPTION --}}
                         <x-form.create.textarea title="توضیحات کوتاه" name="description" id="description"
                             placeholder="توضیح کوتاه درباره دسته بندی ..." msg="یک توضیح کوتاه برای دسته بندی بنویس"

@@ -12,7 +12,7 @@
 @section('content')
 
     {{-- category_id nullable ئه و با حذف دسته‌بندی null میشه؛ قبلاً
-        $recipe->category->slug روی چنین رسپی‌ای کل صفحه رو با خطای ۵۰۰ می‌ترکوند --}}
+    $recipe->category->slug روی چنین رسپی‌ای کل صفحه رو با خطای ۵۰۰ می‌ترکوند --}}
     @php
         $breadcrumbParents = [['url' => route('recipes.index'), 'title' => 'رسپی ها']];
 
@@ -49,40 +49,10 @@
             <h1 class="text-2xl font-extrabold mt-8 mb-2">{{ $recipe->title }}</h1>
             <p class="whitespace-pre-line">{{ $recipe->description }}</p>
 
-            @if (!$ingredients->isEmpty())
-                <section aria-labelledby="ingredients-title" class="bg-gray-100 p-4 rounded-2xl mt-4">
-                    <h2 id="ingredients-title" class="text-2xl font-extrabold mb-2">مواد اولیه</h2>
-                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-                        @foreach ($ingredients as $ingredient)
-                            <li class="flex items-center bg-white px-4 py-3 my-2 rounded-3xl hover:-translate-y-3 duration-300">
-                                <img class="w-14 ml-4" src="{{ $ingredient->image_url }}" alt="{{ $ingredient->name }}"
-                                    loading="lazy">
-                                <span class="text-[18px]">{{ $ingredient->name }}</span>
-                                <div class="mr-auto">
-                                    <span class="text-[20px]">{{ $ingredient->amount }}</span>
-                                    <span>{{ $ingredient->unit_name }}</span>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                </section>
-            @endif
+            @include('frontend.recipes.parts.ingredients')
 
             {{-- dl/dt/dd برای جفت‌های برچسب/مقدار، معنایی‌ترین تگ HTML برای این نوع داده‌ست --}}
-            <dl class="grid grid-cols-3 text-center mt-4 gap-2">
-                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
-                    <dt class="font-extrabold text-[18px]">آماده سازی</dt>
-                    <dd>{{ $recipe->time_prepare }} دقیقه</dd>
-                </div>
-                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
-                    <dt class="font-extrabold text-[18px]">زمان کل</dt>
-                    <dd>{{ $recipe->time_cook }} دقیقه</dd>
-                </div>
-                <div class="flex flex-col bg-gray-50 rounded-2xl p-4 gap-2 hover:translate-y-2 duration-300">
-                    <dt class="font-extrabold text-[18px]">تعداد نفرات</dt>
-                    <dd>{{ $recipe->servings }} نفر</dd>
-                </div>
-            </dl>
+            @include('frontend.recipes.parts.times')
 
             @if ($recipe->aparat_url)
                 <div class="flex mt-8">

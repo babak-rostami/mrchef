@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Mrchef | رسپی و دستور پخت غذای خانگی')
-@section('meta_description', 'رسپی و دستور پخت غذای خانگی، قدم‌به‌قدم و با مواد اولیه مشخص. هر هفته رسپی‌های تازه از Mrchef.')
+@section('title', 'آشپزی با بهنام رستمی')
+@section('meta_description', 'آموزش آشپزی با بهنام، طرز تهیه انواع غذای خوشمزه')
 
 @push('styles')
     @vite(['resources/css/page/home.css'])
@@ -113,20 +113,20 @@
         <section aria-label="معرفی Mrchef" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
             <img src="{{ config('images.ftp_path') . '/files/images/behnam.jpg' }}" alt="آشپزخونه بهنام"
                 class="w-full object-contain rounded-2xl
-                                                                                                                                                        hover:scale-95 duration-300">
+                                                                                                                                                                hover:scale-95 duration-300">
             <div
                 class="flex flex-col justify-center bg-gray-100 rounded-2xl
-                                                                                                                                                        p-8 hover:scale-95 duration-300">
+                                                                                                                                                                p-8 hover:scale-95 duration-300">
                 {{-- قبلاً span بود، برای درست بودن ساختار سرتیتر h2 شد --}}
                 <h2
                     class="font-extrabold text-gray-600 text-center
-                                                                                                                                                            text-4xl">
+                                                                                                                                                                    text-4xl">
                     آشپزخونه
                     بهنام
                 </h2>
                 <p
                     class="text-gray-700 leading-relaxed whitespace-pre-line
-                                                                                                                                                            text-center">
+                                                                                                                                                                    text-center">
                     آشپزی می‌تونه ساده و لذت‌بخش باشه
                     حتی با محدودترین مواد اولیه
                     هر کسی می‌تونه با کمی خلاقیت و عشق توی آشپزخونه معجزه کنه

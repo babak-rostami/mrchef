@@ -1,5 +1,4 @@
-<nav
-    class="fixed bottom-1 left-3 right-3 z-50
+<nav class="fixed bottom-1 left-3 right-3 z-50
            md:hidden
            bg-white/90 backdrop-blur
            rounded-2xl shadow-xl border border-gray-300
@@ -7,8 +6,7 @@
            px-4 h-16">
 
     {{-- خانه --}}
-    <a href="{{ url('/') }}"
-        class="group flex flex-col items-center gap-1 w-full transition
+    <a href="{{ url('/') }}" class="group flex flex-col items-center gap-1 w-full transition
               {{ request()->is('/') ? 'text-emerald-600' : 'text-gray-400' }}">
         <svg class="w-6 h-6 transition-transform group-active:scale-90" fill="none" stroke="currentColor"
             stroke-width="2" viewBox="0 0 24 24">
@@ -19,8 +17,7 @@
     </a>
 
     {{-- رسپی --}}
-    <a href="{{ url('/recipes') }}"
-        class="group flex flex-col items-center gap-1 w-full transition
+    <a href="{{ route('recipes.index') }}" class="group flex flex-col items-center gap-1 w-full transition
               {{ request()->is('recipes*') || request()->is('recipe*') ? 'text-emerald-600' : 'text-gray-400' }}">
         <svg class="w-6 h-6 transition-transform group-active:scale-90" fill="none" stroke="currentColor"
             stroke-width="2" viewBox="0 0 24 24">
@@ -32,8 +29,7 @@
     {{-- جستجو --}}
     <button onclick="openModal('main-search')"
         class="group flex flex-col items-center gap-1 w-full text-gray-400 transition">
-        <div
-            class="bg-emerald-500 text-white p-3 rounded-full shadow-lg
+        <div class="bg-emerald-500 text-white p-3 rounded-full shadow-lg
                    -mt-2 active:scale-95 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -43,9 +39,8 @@
     </button>
 
     {{-- پروفایل --}}
-    <button onclick="openProfileModal()"
-        class="group flex flex-col items-center gap-1 w-full transition
-               {{ request()->is('profile*') ? 'text-emerald-600' : 'text-gray-400' }}">
+    <a href="" class="group flex flex-col items-center gap-1 w-full transition
+               {{ request()->is('dashboard*') ? 'text-emerald-600' : 'text-gray-400' }}">
         <svg class="w-6 h-6 transition-transform group-active:scale-90" fill="none" stroke="currentColor"
             stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round"
@@ -53,6 +48,6 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
         <span class="text-xs font-medium">پروفایل</span>
-    </button>
+    </a>
 
 </nav>

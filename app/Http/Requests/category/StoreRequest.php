@@ -24,6 +24,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:40',
+            'title' => 'required|string|max:40',
             'name_en' => 'required|string|max:40',
             'description' => 'required|string',
             'body'           => 'nullable|string',

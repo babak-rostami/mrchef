@@ -12,7 +12,7 @@ trait Imageable
      */
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ?
+        return $this->hasImage() ?
             app(ImageUploadService::class)->url($this->image, 'ftp')
             : $this->getDefaultImage();
     }
@@ -22,12 +22,24 @@ trait Imageable
      */
     public function getThumbUrlAttribute()
     {
-        if ($this->image) {
+        if ($this->hasImage()) {
             $thumb = str_replace('.webp', '-thumb.webp', $this->image_url);
             return $thumb;
         }
 
         return $this->getDefaultImage();
+    }
+
+    /**
+     * URL of thumbnail image
+     */
+    public function hasImage()
+    {
+        if ($this->image) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**

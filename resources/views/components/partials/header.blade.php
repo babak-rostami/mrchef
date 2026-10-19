@@ -68,26 +68,6 @@
                     </svg>
                 @endauth
             </button>
-
-            {{-- Dropdown --}}
-            <div id="profile-dropdown" class="hidden absolute left-0 mt-3 w-44
-                        bg-white rounded-xl shadow-lg border border-gray-200 p-2 text-sm z-10" role="menu">
-
-                @auth('user')
-                    <div class="px-3 py-2 text-gray-600">
-                        {{ auth('user')->user()->name }}
-                    </div>
-
-                    <form action="{{ route('logout') }}" method="post">
-                        @csrf
-                        <button class="w-full text-right px-3 py-2 rounded-lg
-                                                   text-red-500 hover:bg-red-50 transition cursor-pointer">
-                            خروج از حساب
-                        </button>
-                    </form>
-                @endauth
-
-            </div>
         </div>
 
     </nav>
