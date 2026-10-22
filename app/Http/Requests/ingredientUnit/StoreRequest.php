@@ -23,7 +23,7 @@ class StoreRequest extends FormRequest
     {
         return [
             'unit_id' => 'required|exists:units,id',
-            'unit_weight_in_gram' => 'required|numeric|min:1',
+            'unit_weight_in_gram' => 'required|numeric|min:0',
         ];
     }
 }

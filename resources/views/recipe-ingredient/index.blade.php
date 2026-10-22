@@ -37,7 +37,7 @@
 
                         {{-- amount --}}
                         <x-form.create.number name="amount" id="amount" title="مقدار لازم" :required="true"
-                            placeholder="مثال: 16" msg="مقدار لازم را وارد کنید" :roles="['min-number' => 1, 'max-number' => 500000]" />
+                            placeholder="مثال: 16" msg="مقدار لازم را وارد کنید" :roles="['min-number' => 0, 'max-number' => 500000]" />
 
                         {{-- SUBMIT --}}
                         <x-form.create.submit title="ثبت وزن واحد اندازه گیری" />

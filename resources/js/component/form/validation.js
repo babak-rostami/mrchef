@@ -1,40 +1,45 @@
-import { isSetRequireSelect } from './field/select'
-import { checkInputsIsCorrect } from './field/input'
-import { checkTextareasIsCorrect } from './field/textarea'
-import { checkImagesIsCorrect } from './field/image'
-import { checkNumbersIsCorrect } from './field/number'
-import { checkCkeditorIsCorrect } from './field/ckeditor'
-import { requireValidation, removeErrorSectionOn } from './action'
+import { isSetRequireSelect } from "./field/select";
+import { checkInputsIsCorrect } from "./field/input";
+import { checkTextareasIsCorrect } from "./field/textarea";
+import { checkImagesIsCorrect } from "./field/image";
+import { checkNumbersIsCorrect } from "./field/number";
+import { checkCkeditorIsCorrect } from "./field/ckeditor";
+import { requireValidation, removeErrorSectionOn } from "./action";
 
 //-----------------------------------------------------------------------------------------------//
-// بعد از سابمیت فرم این متد ها باید چک بشه 
+// بعد از سابمیت فرم، اعتبارسنجی فیلدها انجام می‌شود
 //-----------------------------------------------------------------------------------------------//
 export function validateForm(form_id) {
-
-    //check is required field is complte
+    // بررسی تکمیل فیلدهای اجباری
     requireValidation(form_id);
 
-    //validate for every field
+    // اعتبارسنجی اختصاصی هر نوع فیلد
     fieldValidation(form_id);
 
-    removeErrorSectionOn('change');
-    removeErrorSectionOn('input');
+    // حذف خطاها هنگام تغییر مقدار فیلدها
+    removeErrorSectionOn("change");
+    removeErrorSectionOn("input");
 }
 
 //-----------------------------------------------------------------------------------------------//
-// بعد از سابمیت اگه برای فیلد های مختلف جزئیات بیشتری لازم داری در بخش خودشون انجام بشه 
+// اعتبارسنجی اختصاصی انواع فیلدها
 //-----------------------------------------------------------------------------------------------//
 function fieldValidation(form_id) {
-    //select validate
+    // اعتبارسنجی select
     isSetRequireSelect(form_id);
-    //input validate
+
+    // اعتبارسنجی input
     checkInputsIsCorrect(form_id);
-    //textarea validate
+
+    // اعتبارسنجی textarea
     checkTextareasIsCorrect(form_id);
-    //image validate
+
+    // اعتبارسنجی image
     checkImagesIsCorrect(form_id);
-    //number validate
+
+    // اعتبارسنجی عدد صحیح و اعشاری، حداقل و حداکثر مقدار
     checkNumbersIsCorrect(form_id);
-    //ckeditor validate
+
+    // اعتبارسنجی CKEditor
     checkCkeditorIsCorrect(form_id);
 }

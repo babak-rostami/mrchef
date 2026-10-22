@@ -50,7 +50,7 @@ class ImageUploadService
         'has_thumb'     => true,     // اگه true باشه یه تامبنیل با همون اسم با پسوند -thumb میسازه
     ];
 
-    protected const THUMB_WIDTH = 200;
+    protected const THUMB_WIDTH = 350;
 
     public function __construct(?ImageManagerInterface $manager = null)
     {

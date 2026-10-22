@@ -40,9 +40,9 @@
                     </div>
                 </section>
             @else
-                <div class="flex mt-8">
+                <div class="flex mt-8 justify-center">
                     <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
-                        class="h-96 rounded-2xl hover:scale-105 duration-300">
+                        class="w-[500px] max-w-full h-auto rounded-2xl hover:scale-105 duration-300">
                 </div>
             @endif
 
@@ -55,14 +55,13 @@
             @include('frontend.recipes.parts.times')
 
             @if ($recipe->aparat_url)
-                <div class="flex mt-8">
+                <div class="flex mt-8 justify-center">
                     <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
-                        class="h-96 rounded-2xl hover:scale-105 duration-300">
+                        class="w-[500px] max-w-full h-auto rounded-2xl hover:scale-105 duration-300">
                 </div>
             @endif
 
-            <section aria-labelledby="instructions-title" class="mt-8">
-                <h2 id="instructions-title" class="text-2xl font-extrabold mb-4">طرز تهیه</h2>
+            <section class="mt-8">
                 <div id="recipe-body">
                     {!! $recipe->body !!}
                 </div>

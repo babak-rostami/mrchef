@@ -63,13 +63,12 @@
                     <li class="bslider-item recipe-slider-item cursor-pointer ml-6 sm:ml-7 flex-shrink-0 group">
                         <article class="h-full">
                             <a href="{{ route('recipes.show', $recipe->slug) }}"
-                                class="block w-60 sm:w-64 bg-white rounded-3xl p-3 sm:p-3.5 border border-stone-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_30px_-6px_rgba(180,83,9,0.14)] hover:border-amber-200/80 hover:-translate-y-1.5 transition-all duration-300 ease-out focus:outline-none">
+                                class="block w-72 sm:w-96 bg-white rounded-3xl p-3 sm:p-3.5 border border-stone-100 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_30px_-6px_rgba(180,83,9,0.14)] hover:border-amber-200/80 hover:-translate-y-1.5 transition-all duration-300 ease-out focus:outline-none">
 
                                 <div
                                     class="relative w-full aspect-square rounded-2xl overflow-hidden bg-stone-50 border border-stone-100 p-2.5 flex items-center justify-center">
                                     <img class="w-full h-full object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-500 ease-out"
-                                        src="https://dl.becharkh.com/chef_files/files/icon/default-recipe.jpg"
-                                        alt="consequatur aut qui voluptas quasi" loading="lazy">
+                                        src="{{ $recipe->thumb_url }}" alt="{{ $recipe->title }}" loading="lazy">
                                 </div>
 
 
@@ -113,20 +112,20 @@
         <section aria-label="معرفی Mrchef" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
             <img src="{{ config('images.ftp_path') . '/files/images/behnam.jpg' }}" alt="آشپزخونه بهنام"
                 class="w-full object-contain rounded-2xl
-                                                                                                                                                                hover:scale-95 duration-300">
+                                                                                                                                                                    hover:scale-95 duration-300">
             <div
                 class="flex flex-col justify-center bg-gray-100 rounded-2xl
-                                                                                                                                                                p-8 hover:scale-95 duration-300">
+                                                                                                                                                                    p-8 hover:scale-95 duration-300">
                 {{-- قبلاً span بود، برای درست بودن ساختار سرتیتر h2 شد --}}
                 <h2
                     class="font-extrabold text-gray-600 text-center
-                                                                                                                                                                    text-4xl">
+                                                                                                                                                                        text-4xl">
                     آشپزخونه
                     بهنام
                 </h2>
                 <p
                     class="text-gray-700 leading-relaxed whitespace-pre-line
-                                                                                                                                                                    text-center">
+                                                                                                                                                                        text-center">
                     آشپزی می‌تونه ساده و لذت‌بخش باشه
                     حتی با محدودترین مواد اولیه
                     هر کسی می‌تونه با کمی خلاقیت و عشق توی آشپزخونه معجزه کنه

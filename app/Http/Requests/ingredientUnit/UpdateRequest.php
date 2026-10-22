@@ -22,7 +22,7 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'unit_weight_in_gram' => 'required|numeric|min:1',
+            'unit_weight_in_gram' => 'required|numeric|min:0',
         ];
     }
 }

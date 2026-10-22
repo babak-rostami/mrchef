@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('recipe_id');
             $table->unsignedBigInteger('ingredient_id');
             $table->unsignedBigInteger('unit_id');
-            $table->integer('amount');
+            $table->decimal('amount', 10, 3);
             $table->timestamps();
 
             $table->foreign('recipe_id')->references('id')->on('recipes')->onDelete('cascade');

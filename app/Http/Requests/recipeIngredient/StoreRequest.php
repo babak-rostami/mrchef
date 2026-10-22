@@ -34,7 +34,7 @@ class StoreRequest extends FormRequest
                 Rule::exists('ingredient_units', 'unit_id')
                     ->where(fn($query) => $query->where('ingredient_id', $this->input('ingredient_id'))),
             ],
-            'amount' => 'required|numeric|min:1',
+            'amount' => 'required|numeric|min:0',
         ];
     }
 

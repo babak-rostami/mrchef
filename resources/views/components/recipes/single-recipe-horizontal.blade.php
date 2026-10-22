@@ -9,7 +9,7 @@
     - تم روشن، اشتهابرانگیز و لوکس
     ======================================================================
     --}}
-    <article class="my-6">
+    <article class="mb-6 mt-2">
         <a href="{{ route('recipes.show', $recipe->slug) }}" class="group block focus:outline-none">
 
             {{-- کادر اصلی با گوشه‌های گرد مدرن، بردر لطیف و سایه ملایم مجله‌ای --}}

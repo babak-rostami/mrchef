@@ -45,7 +45,8 @@
                     {{-- مقدار و واحد در یک کادر اختصاصی شیک به رنگ سبز --}}
                     <div
                         class="mr-auto flex items-baseline gap-1 bg-emerald-50/70 border border-emerald-100/80 px-3 py-1 rounded-xl group-hover:bg-emerald-100/80 group-hover:border-emerald-200 transition-colors">
-                        <span class="text-base sm:text-lg font-black text-emerald-800">{{ $ingredient->amount }}</span>
+                        <span class="text-base sm:text-lg font-black text-emerald-800">
+                            {{ $ingredient->amount == 0 ? '' : rtrim(rtrim(number_format((float) $ingredient->amount, 3, '.', ''), '0'), '.') }}</span>
                         <span class="text-xs font-semibold text-emerald-700">{{ $ingredient->unit_name }}</span>
                     </div>
 

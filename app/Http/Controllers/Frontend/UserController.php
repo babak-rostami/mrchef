@@ -58,7 +58,7 @@ class UserController extends Controller
         // قبلاً اینجا Auth::attempt($credentials, 1) بود — یعنی remember
         // token همیشه ساخته می‌شد، صرف‌نظر از اینکه کاربر واقعاً «مرا به
         // خاطر بسپار» رو زده بود یا نه. حالا مقدار واقعیِ فرم خونده میشه.
-        $remember = (bool) ($data['remember'] ?? false);
+        $remember = (bool) ($data['remember'] ?? true);
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();

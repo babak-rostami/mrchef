@@ -35,7 +35,7 @@
                         {{-- unit weight --}}
                         <x-form.create.number name="unit_weight_in_gram" id="unit_weight_in_gram"
                             title="وزن هر واحد (به گرم)" :required="true" placeholder="مثال: 16"
-                            msg="هر واحد از این ماده چند گرم است؟" :roles="['min-number' => 1, 'max-number' => 500000]" />
+                            msg="هر واحد از این ماده چند گرم است؟" :roles="['min-number' => 0, 'max-number' => 500000]" />
 
                         {{-- SUBMIT --}}
                         <x-form.create.submit title="ثبت وزن واحد اندازه گیری" />

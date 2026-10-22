@@ -1,26 +1,580 @@
+
 @import "../../component/comment/index.css";
 
-#recipe-body img {
-    max-height: 420px;
-    border-radius: 12px;
-    margin: 16px 0;
-    transition: scale 300ms;
+/* ========================================
+   Recipe Content — Editorial Style
+   ======================================== */
+
+#recipe-body {
+    --recipe-primary: #64765a;
+    --recipe-primary-dark: #465840;
+    --recipe-primary-soft: #edf1e9;
+    --recipe-accent: #b58b62;
+    --recipe-text: #353832;
+    --recipe-muted: #777b72;
+    --recipe-border: #e8e8df;
+    --recipe-surface: #f8f8f4;
+    --recipe-white: #fff;
+
+    color: var(--recipe-text);
+    font-size: 19px;
+    line-height: 2;
+    overflow-wrap: anywhere;
 }
 
-#recipe-body img:hover {
-    scale: calc(105%);
-}
-
-#recipe-body h2 {
-    font-size: 28px;
-    padding-bottom: 4px;
-    margin: 8px 0;
-    font-weight: 600;
-    border-bottom: 1px solid #f1f1f1;
-}
+/* ========================================
+   General typography
+   ======================================== */
 
 #recipe-body p {
-    font-size: 18px;
+    margin: 18px 0;
+    font-size: 19px;
+    line-height: 2;
 }
 
-/* #recipe-body img{} */
+#recipe-body strong,
+#recipe-body b {
+    color: var(--recipe-primary-dark);
+    font-weight: 700;
+}
+
+#recipe-body a {
+    color: var(--recipe-primary-dark);
+    text-decoration: underline;
+    text-decoration-color: #c4cfba;
+    text-underline-offset: 4px;
+    transition: color 200ms, text-decoration-color 200ms;
+}
+
+#recipe-body a:hover {
+    color: var(--recipe-accent);
+    text-decoration-color: var(--recipe-accent);
+}
+
+/* ========================================
+   H2 — Main sections
+   ======================================== */
+
+#recipe-body h2 {
+    position: relative;
+    font-size: 30px;
+    line-height: 1.8;
+    font-weight: 750;
+    color: var(--recipe-primary-dark);
+
+    margin: 42px 0 24px;
+    padding: 0 8px 14px 0;
+
+    border-bottom: 1px solid var(--recipe-border);
+    scroll-margin-top: 90px;
+}
+
+#recipe-body h2::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+
+    width: 72px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--recipe-primary);
+}
+
+/* ========================================
+   H3 — Subsections
+   ======================================== */
+
+#recipe-body h3 {
+    font-size: 23px;
+    line-height: 1.8;
+    font-weight: 700;
+    color: var(--recipe-primary-dark);
+
+    margin: 32px 0 18px;
+    padding: 12px 16px;
+
+    background: var(--recipe-primary-soft);
+    border-right: 4px solid var(--recipe-primary);
+    border-radius: 4px 10px 10px 4px;
+}
+
+/* ========================================
+   H4 — Smaller headings
+   ======================================== */
+
+#recipe-body h4 {
+    font-size: 21px;
+    line-height: 1.8;
+    font-weight: 700;
+    color: var(--recipe-text);
+
+    margin: 26px 0 14px;
+    padding-right: 14px;
+    border-right: 3px solid #d6c3a8;
+}
+
+/* ========================================
+   H5 and H6
+   ======================================== */
+
+#recipe-body h5,
+#recipe-body h6 {
+    font-size: 19px;
+    line-height: 1.8;
+    font-weight: 700;
+    color: var(--recipe-primary-dark);
+    margin: 22px 0 12px;
+}
+
+/* ========================================
+   Images
+   ======================================== */
+
+#recipe-body img {
+    display: block;
+    max-width: 100%;
+    max-height: 460px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    margin: 26px auto;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 5px 20px rgba(48, 55, 40, 0.07);
+
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+@media (hover: hover) {
+    #recipe-body img:hover {
+        transform: scale(1.015);
+        box-shadow: 0 9px 26px rgba(48, 55, 40, 0.12);
+    }
+}
+
+#recipe-body figure {
+    width: 100%;
+    margin: 28px 0;
+    text-align: center;
+}
+
+#recipe-body figcaption {
+    margin-top: 10px;
+    color: var(--recipe-muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   Lists
+   ======================================== */
+
+#recipe-body ul,
+#recipe-body ol {
+    margin: 22px 0;
+    padding: 18px 42px 18px 22px;
+
+    background: var(--recipe-surface);
+    border: 1px solid var(--recipe-border);
+    border-radius: 12px;
+
+    font-size: 18px;
+    line-height: 2;
+}
+
+#recipe-body ul {
+    list-style: none;
+}
+
+#recipe-body ul > li,
+#recipe-body ol > li {
+    padding: 9px 5px;
+    line-height: 2;
+}
+
+#recipe-body ul > li {
+    position: relative;
+}
+
+#recipe-body ul > li::before {
+    content: "";
+    position: absolute;
+    right: -25px;
+    top: 23px;
+
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--recipe-primary);
+}
+
+#recipe-body ol {
+    padding-right: 48px;
+}
+
+#recipe-body ol > li {
+    padding-right: 7px;
+    padding-bottom: 12px;
+}
+
+#recipe-body ol > li::marker {
+    color: var(--recipe-primary-dark);
+    font-weight: 700;
+}
+
+#recipe-body li + li {
+    border-top: 1px solid rgba(100, 118, 90, 0.1);
+}
+
+/* Nested lists */
+
+#recipe-body li ul,
+#recipe-body li ol {
+    margin: 14px 0 6px;
+    background: var(--recipe-white);
+    font-size: 17px;
+}
+
+/* ========================================
+   Tables
+   ======================================== */
+
+#recipe-body table {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    margin: 28px 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+
+    border: 1px solid var(--recipe-border);
+    border-radius: 12px;
+
+    font-size: 18px;
+    line-height: 2;
+    background: var(--recipe-white);
+}
+
+#recipe-body thead {
+    background: var(--recipe-primary);
+    color: #fff;
+}
+
+#recipe-body th {
+    padding: 15px 18px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--recipe-border);
+}
+
+#recipe-body td {
+    padding: 14px 18px;
+    font-size: 18px;
+    text-align: right;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--recipe-border);
+}
+
+#recipe-body tbody tr:nth-child(even) {
+    background: var(--recipe-surface);
+}
+
+#recipe-body tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#recipe-body tbody tr {
+    transition: background 180ms ease;
+}
+
+#recipe-body tbody tr:hover {
+    background: var(--recipe-primary-soft);
+}
+
+/* Tables without a thead */
+
+#recipe-body table:not(:has(thead)) tr:first-child {
+    background: var(--recipe-primary-soft);
+}
+
+#recipe-body table:not(:has(thead)) tr:first-child td {
+    font-weight: 700;
+    color: var(--recipe-primary-dark);
+}
+
+/* ========================================
+   Blockquotes
+   ======================================== */
+
+#recipe-body blockquote {
+    margin: 28px 0;
+    padding: 20px 24px;
+
+    background: #f6f2eb;
+    border-right: 4px solid var(--recipe-accent);
+    border-radius: 4px 12px 12px 4px;
+
+    color: #5e5a51;
+    font-size: 18px;
+    line-height: 2;
+}
+
+#recipe-body blockquote p {
+    margin: 0;
+}
+
+/* ========================================
+   Horizontal divider
+   ======================================== */
+
+#recipe-body hr {
+    height: 1px;
+    margin: 38px 0;
+    border: 0;
+    background: linear-gradient(
+        to left,
+        transparent,
+        #d8ddcf 20%,
+        #d8ddcf 80%,
+        transparent
+    );
+}
+
+/* ========================================
+   Inline code and preformatted content
+   ======================================== */
+
+#recipe-body code {
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--recipe-primary-soft);
+    color: var(--recipe-primary-dark);
+    font-size: 0.9em;
+}
+
+#recipe-body pre {
+    padding: 20px;
+    overflow-x: auto;
+    border: 1px solid var(--recipe-border);
+    border-radius: 12px;
+    background: var(--recipe-surface);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+#recipe-body pre code {
+    padding: 0;
+    background: transparent;
+}
+
+/* ========================================
+   Details and summary
+   ======================================== */
+
+#recipe-body details {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border: 1px solid var(--recipe-border);
+    border-radius: 10px;
+    background: var(--recipe-surface);
+    font-size: 18px;
+    line-height: 2;
+}
+
+#recipe-body summary {
+    cursor: pointer;
+    color: var(--recipe-primary-dark);
+    font-weight: 700;
+    font-size: 19px;
+}
+
+#recipe-body details[open] summary {
+    margin-bottom: 14px;
+}
+
+/* ========================================
+   Small text and emphasis
+   ======================================== */
+
+#recipe-body small {
+    color: var(--recipe-muted);
+    font-size: 16px;
+}
+
+#recipe-body mark {
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: #f2e8d7;
+    color: #554936;
+}
+
+/* ========================================
+   Responsive — Tablet
+   ======================================== */
+
+@media (max-width: 768px) {
+    #recipe-body {
+        font-size: 18px;
+        line-height: 2;
+    }
+
+    #recipe-body p {
+        font-size: 18px;
+    }
+
+    #recipe-body h2 {
+        font-size: 26px;
+        margin-top: 34px;
+        padding-right: 8px;
+    }
+
+    #recipe-body h2::before {
+        width: 56px;
+    }
+
+    #recipe-body h3 {
+        font-size: 21px;
+        padding: 10px 14px;
+    }
+
+    #recipe-body h4 {
+        font-size: 19px;
+    }
+
+    #recipe-body img {
+        max-height: 380px;
+        border-radius: 12px;
+    }
+
+    #recipe-body ul,
+    #recipe-body ol {
+        padding-top: 14px;
+        padding-bottom: 14px;
+        font-size: 17px;
+    }
+
+    #recipe-body table {
+        font-size: 17px;
+    }
+
+    #recipe-body th,
+    #recipe-body td {
+        padding: 12px 14px;
+        font-size: 17px;
+    }
+}
+
+/* ========================================
+   Responsive — Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+    #recipe-body {
+        font-size: 17px;
+        line-height: 1.95;
+    }
+
+    #recipe-body p {
+        font-size: 17px;
+        line-height: 1.95;
+    }
+
+    #recipe-body h2 {
+        font-size: 23px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+    }
+
+    #recipe-body h3 {
+        font-size: 19px;
+        margin-top: 26px;
+        padding: 9px 12px;
+    }
+
+    #recipe-body h4 {
+        font-size: 18px;
+    }
+
+    #recipe-body img {
+        max-height: 320px;
+        border-radius: 10px;
+    }
+
+    #recipe-body figcaption {
+        font-size: 15px;
+    }
+
+    #recipe-body ul,
+    #recipe-body ol {
+        padding: 12px 34px 12px 14px;
+        font-size: 16px;
+    }
+
+    #recipe-body ul > li,
+    #recipe-body ol > li {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    #recipe-body ul > li::before {
+        right: -21px;
+        top: 20px;
+        width: 7px;
+        height: 7px;
+    }
+
+    #recipe-body ol {
+        padding-right: 40px;
+    }
+
+    /* Keep the table within the content width.
+       Wide tables can scroll horizontally. */
+
+    #recipe-body table {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 16px;
+    }
+
+    #recipe-body th,
+    #recipe-body td {
+        padding: 10px 12px;
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    #recipe-body blockquote {
+        padding: 16px 18px;
+        font-size: 16px;
+    }
+
+    #recipe-body details {
+        padding: 12px 14px;
+        font-size: 16px;
+    }
+
+    #recipe-body summary {
+        font-size: 17px;
+    }
+}
+
+/* ========================================
+   Accessibility — Reduced motion
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #recipe-body *,
+    #recipe-body *::before,
+    #recipe-body *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

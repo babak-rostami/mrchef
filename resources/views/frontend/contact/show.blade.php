@@ -74,7 +74,7 @@
 
                     {{-- فیلد نام شما --}}
                     <div class="space-y-1">
-                        <x-form.create.input name="name" id="name" title="نام شما" placeholder="مثال: علی محمدی"
+                        <x-form.create.input name="name" id="name" title="نام" placeholder="مثال: علی محمدی"
                             :required="true" msg="حداقل 3 کاراکتر" :roles="['min-len' => 3, 'max-len' => 60]" />
                     </div>
 
@@ -115,7 +115,7 @@
                 <address class="not-italic space-y-3">
 
                     {{-- ۱. ایمیل مستقیم --}}
-                    <a href="mailto:info@mrchef.ir"
+                    <a href="mailto:mrchefads@gmail.com"
                         class="group flex items-center gap-3.5 p-3 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-emerald-300 hover:bg-white hover:shadow-md hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
@@ -124,12 +124,12 @@
                         <div class="flex-1 min-w-0 text-right">
                             <span class="block text-[11px] text-stone-600">پست الکترونیکی</span>
                             <span
-                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-emerald-700 transition-colors font-mono dir-ltr text-right">info@mrchef.ir</span>
+                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-emerald-700 transition-colors font-mono dir-ltr text-right">mrchefads@gmail.com</span>
                         </div>
                     </a>
 
                     {{-- ۲. اینستاگرام --}}
-                    <a href="https://www.instagram.com/mrchef.iran/" target="_blank" rel="noopener"
+                    <a href="https://www.instagram.com/mrchef.iran" target="_blank" rel="noopener"
                         class="group flex items-center gap-3.5 p-3 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-pink-300 hover:bg-white hover:shadow-md hover:shadow-pink-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-base shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
@@ -171,7 +171,7 @@
                     </a>
 
                     {{-- ۵. تلگرام --}}
-                    <a href="https://t.me/mrchef_iran" target="_blank" rel="noopener"
+                    <a href="https://t.me/+gEZQxY3d25UzYmY0" target="_blank" rel="noopener"
                         class="group flex items-center gap-3.5 p-3 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-sky-300 hover:bg-white hover:shadow-md hover:shadow-sky-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-base shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
@@ -180,7 +180,7 @@
                         <div class="flex-1 min-w-0 text-right">
                             <span class="block text-[11px] text-stone-600">کانال اطلاع‌رسانی تلگرام</span>
                             <span
-                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-sky-600 transition-colors">@mrchef_iran</span>
+                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-sky-600 transition-colors">بهنام رستمی</span>
                         </div>
                     </a>
 

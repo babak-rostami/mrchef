@@ -10,21 +10,45 @@
             </ul>
         </nav>
 
-        <ul class="flex justify-center gap-4 text-xl mt-2" aria-label="شبکه‌های اجتماعی">
+        <ul class="flex justify-center gap-5 text-xl mt-2 text-gray-600" aria-label="شبکه‌های اجتماعی">
+
+            {{-- اینستاگرام --}}
             <li>
-                <a href="https://www.instagram.com/mrchef.iran/" target="_blank" rel="noopener"
-                    class="hover:text-indigo-300" aria-label="اینستاگرام Mrchef">
+                <a href="https://www.instagram.com/mrchef.iran" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-pink-600 transition-colors duration-200" aria-label="اینستاگرام Mrchef">
                     <i class="fab fa-instagram" aria-hidden="true"></i>
                 </a>
             </li>
+
+            {{-- یوتیوب --}}
             <li>
-                <a href="https://www.youtube.com/@behnamrostami" target="_blank" rel="noopener"
-                    class="hover:text-indigo-300" aria-label="یوتیوب Mrchef">
+                <a href="https://www.youtube.com/@behnamrostami" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-red-600 transition-colors duration-200" aria-label="یوتیوب Mrchef">
                     <i class="fab fa-youtube" aria-hidden="true"></i>
                 </a>
             </li>
+
+            {{-- تلگرام --}}
+            <li>
+                <a href="https://t.me/+gEZQxY3d25UzYmY0" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-sky-500 transition-colors duration-200" aria-label="تلگرام Mrchef">
+                    <i class="fab fa-telegram-plane" aria-hidden="true"></i>
+                </a>
+            </li>
+
+            {{-- آپارات --}}
+            <li>
+                <a href="https://www.aparat.com/mrchef.iran" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-rose-600 transition-colors duration-200" aria-label="آپارات Mrchef">
+                    <span class="font-black text-sm">آپارات</span>
+                </a>
+            </li>
+
         </ul>
 
-        <p class="mb-1 mt-4 text-sm text-gray-500">© {{ date('Y') }} Mrchef، تمامی حقوق محفوظ است.</p>
+        <p class="mb-1 mt-4 text-sm text-gray-500">
+            © {{ date('Y') }} بهنام رستمی | با عشق برای عاشقان آشپزی ❤️
+        </p>
+
     </div>
 </footer>

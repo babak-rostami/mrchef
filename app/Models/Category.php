@@ -29,7 +29,7 @@ class Category extends Model
         'body' => 'category/editor',
     ];
 
-    protected $fillable = ['name', 'name_en', 'slug', 'description', 'body', 'image', 'parent_id'];
+    protected $fillable = ['name', 'title', 'name_en', 'slug', 'description', 'body', 'image', 'parent_id'];
 
     public function children()
     {

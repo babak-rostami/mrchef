@@ -48,32 +48,63 @@
             <section aria-labelledby="about-story-title"
                 class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.04)] mb-10">
 
-                <div class="flex items-center gap-3 mb-6">
+                <div class="flex items-center gap-3 mb-7">
                     <div
-                        class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-2xl border border-emerald-100/80 shadow-2xs">
-                        🍳
+                        class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl border border-emerald-100/80 flex-shrink-0">
+                        👋
                     </div>
+
                     <div>
-                        <h2 id="about-story-title" class="text-2xl font-black text-stone-900 tracking-tight">
-                            داستان تولد Mrchef
+                        <h2 id="about-story-title" class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+                            سلام، من بهنام رستمی هستم!
                         </h2>
-                        <p class="text-xs sm:text-sm text-stone-600">آشپزی آسان، اصولی و لذت‌بخش برای همه</p>
+                        <p class="text-sm text-stone-500 mt-1">
+                            از مهندسی تا دنیای غذا و قصه‌های خوشمزه
+                        </p>
                     </div>
                 </div>
 
-                <div class="space-y-4 text-stone-700 leading-loose text-sm sm:text-base text-justify sm:text-right">
+                <div class="space-y-5 text-sm sm:text-base text-stone-700 leading-8 text-justify sm:text-right">
+
                     <p>
-                        <strong class="text-emerald-800 font-bold">Mrchef</strong> از دل یک باور ساده اما عمیق متولد شد:
-                        «غذای خوشمزه و باکیفیت هرگز نباید پیچیده و دور از دسترس باشد.» در دنیایی که بسیاری از آموزش‌های
-                        آشپزی یا زیادی دشوارند یا نکات کلیدی را از قلم می‌اندازند، ما تصمیم گرفتیم بستری شفاف، صمیمی و قابل
-                        اعتماد برای عاشقان آشپزی خانگی بسازیم.
+                        نه سرآشپز به دنیا اومدم، نه از اول قرار بود کارم آشپزی باشه!
+                        من متولد تهرانم، ولی از بچگی توی رشت بزرگ شدم؛ شهری که غذا و آشپزی
+                        بخش جدانشدنی فرهنگ و زندگی مردمن.
                     </p>
+
                     <p>
-                        من <strong>بهنام رستمی</strong> هستم. در تمام این سال‌ها همراه با شما در آشپزخانه بوده‌ام و دیده‌ام
-                        که چطور یک پیمانه اشتباه یا ۵ دقیقه ندانستن زمان دم کشیدن، می‌تواند زحمات چندین ساعته را هدر دهد.
-                        رسالت من در این سایت، پایان دادن به آزمون و خطاست؛ هر دستوری که در مسترچف منتشر می‌شود، بارها و
-                        بارها تست شده، مقادیر آن دقیق به گرم و پیمانه سنجیده شده و زمان‌بندی مراحل با وسواس ثبت گردیده تا
-                        شما حتی در اولین تجربه پخت، طعمی در حد بهترین رستوران‌ها خلق کنید.
+                        از همون سال‌های نوجوانی عاشق نوشتن و قصه گفتن بودم. بعدها مهندسی خوندم،
+                        اما مسیر زندگی من رو به دنیای دیگه‌ای برد؛ دنیای غذا، آشپزی و روایت
+                        داستان‌هایی که پشت هر غذا پنهون شده.
+                    </p>
+
+                    <div class="border-r-4 border-emerald-500 pr-4 py-1 my-6">
+                        <p class="font-semibold text-stone-800 leading-8">
+                            برای من آشپزی فقط ترکیب چند تا ماده‌ی غذایی و درست کردن یه غذای
+                            خوشمزه نیست. هر غذا یه قصه داره؛ از شهری که توش متولد شده تا
+                            آدم‌هایی که نسل به نسل درستش کردن.
+                        </p>
+                    </div>
+
+                    <p>
+                        توی این سال‌ها سعی کردم با تولید ویدیوهای آشپزی، هم دستور غذاهای
+                        خوشمزه و کاربردی رو آموزش بدم و هم سراغ غذاهای اصیل ایرانی،
+                        به‌خصوص غذاهای محلی و کمتر شناخته‌شده برم تا سهم کوچیکی توی زنده
+                        نگه داشتن این بخش از فرهنگ غذایی‌مون داشته باشم.
+                    </p>
+
+                    <p>
+                        این وب‌سایت رو هم راه انداختم تا بتونم دستور پخت‌ها، تجربه‌ها،
+                        نکته‌های آشپزی و چیزهایی رو که توی این مسیر یاد گرفتم، یه جا و
+                        با جزئیات بیشتری باهاتون به اشتراک بذارم.
+                    </p>
+
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-stone-100 flex items-center gap-2 text-emerald-800">
+                    <span class="text-xl">❤️</span>
+                    <p class="text-sm sm:text-base font-bold">
+                        خوشحالم که اینجایین؛ امیدوارم کنار هم غذاهای خوشمزه‌ی زیادی درست کنیم!
                     </p>
                 </div>
 
@@ -101,14 +132,14 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
 
                     {{-- ۱. اینستاگرام (۱ ستون) --}}
-                    <a href="https://www.instagram.com/mrchef.iran/" target="_blank" rel="noopener"
+                    <a href="https://www.instagram.com/mrchef.iran" target="_blank" rel="noopener"
                         class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-pink-300 hover:bg-white hover:shadow-md hover:shadow-pink-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-xl shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
                             <i class="fab fa-instagram" aria-hidden="true"></i>
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <span class="block text-xs text-stone-600">اینستاگرام</span>
+                            <span class="block text-xs text-stone-600">اینستاگرام رسمی</span>
                             <span
                                 class="font-bold text-stone-900 text-sm truncate block group-hover:text-pink-600 transition-colors">@mrchef.iran</span>
                         </div>
@@ -122,7 +153,7 @@
                             <i class="fab fa-youtube" aria-hidden="true"></i>
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <span class="block text-xs text-stone-600">کانال یوتیوب</span>
+                            <span class="block text-xs text-stone-600">کانال ویدیویی یوتیوب</span>
                             <span
                                 class="font-bold text-stone-900 text-sm truncate block group-hover:text-red-600 transition-colors">@behnamrostami</span>
                         </div>
@@ -136,40 +167,38 @@
                             آپارات
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <span class="block text-xs text-stone-600">کانال آپارات</span>
+                            <span class="block text-xs text-stone-600">کانال رسمی آپارات</span>
                             <span
                                 class="font-bold text-stone-900 text-sm truncate block group-hover:text-rose-600 transition-colors">mrchef.iran</span>
                         </div>
                     </a>
 
                     {{-- ۴. تلگرام (۱ ستون) --}}
-                    <a href="https://t.me/mrchef_iran" target="_blank" rel="noopener"
+                    <a href="https://t.me/+gEZQxY3d25UzYmY0" target="_blank" rel="noopener"
                         class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-sky-300 hover:bg-white hover:shadow-md hover:shadow-sky-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-12 h-12 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
                             <i class="fab fa-telegram-plane" aria-hidden="true"></i>
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <span class="block text-xs text-stone-600">کانال تلگرام</span>
+                            <span class="block text-xs text-stone-600">کانال اطلاع‌رسانی تلگرام</span>
                             <span
-                                class="font-bold text-stone-900 text-sm truncate block group-hover:text-sky-600 transition-colors">@mrchef_iran</span>
+                                class="font-bold text-stone-900 text-sm truncate block group-hover:text-sky-600 transition-colors">بهنام
+                                رستمی</span>
                         </div>
                     </a>
 
-                    {{-- ۵. ایمیل مستقیم (دقیقاً ۱ ستون هم‌اندازه با بقیه بدون col-span اضافه) --}}
-                    <a href="mailto:info@mrchef.ir"
+                    {{-- ۵. ایمیل مستقیم (۱ ستون) --}}
+                    <a href="mailto:mrchefads@gmail.com"
                         class="group flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl bg-stone-50 border border-stone-200/70 hover:border-emerald-300 hover:bg-white hover:shadow-md hover:shadow-emerald-500/10 hover:-translate-y-0.5 transition-all duration-300">
                         <div
                             class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shadow-2xs group-hover:scale-105 transition-transform flex-shrink-0">
-                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
+                            <i class="fa fa-envelope" aria-hidden="true"></i>
                         </div>
                         <div class="flex-1 min-w-0 text-right">
-                            <span class="block text-xs text-stone-600">ایمیل مستقیم</span>
+                            <span class="block text-xs text-stone-600">پست الکترونیکی</span>
                             <span
-                                class="font-bold text-stone-900 text-sm truncate block group-hover:text-emerald-700 transition-colors font-mono dir-ltr text-right">info@mrchef.ir</span>
+                                class="font-bold text-stone-900 text-sm truncate block group-hover:text-emerald-700 transition-colors font-mono dir-ltr text-right">mrchefads@gmail.com</span>
                         </div>
                     </a>
 

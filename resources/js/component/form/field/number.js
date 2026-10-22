@@ -1,96 +1,211 @@
 //-----------------------------------------------------------------------------------------------//
-// input هارو چک میکنه که مقدار معتبر باشه 
+// اعتبارسنجی فیلدهای عددی هنگام ثبت فرم
 //-----------------------------------------------------------------------------------------------//
 export function checkNumbersIsCorrect(form_id) {
     const form = document.getElementById(form_id);
 
-    const inputs = form.querySelectorAll('.bf-number-input');
-    checkMinNumberError(inputs);
+    if (!form) return;
+
+    const inputs = form.querySelectorAll(".bf-number-input");
+
+    inputs.forEach((field) => {
+        // بررسی معتبر بودن عدد صحیح یا اعشاری
+        if (!checkDecimalError(field)) {
+            return;
+        }
+
+        // بررسی حداقل مقدار
+        checkMinNumberError([field]);
+
+        // بررسی حداکثر مقدار
+        checkMaxNumberError(field);
+    });
 }
 
 //-----------------------------------------------------------------------------------------------//
-// وقتی تایپ میکنه فرمت ورودی رو چک میکنه عدد باشه
-// و از عدد ماکسیموم بیشتر نشه
+// هنگام تایپ، اعداد فارسی و عربی را تبدیل کن و فقط عدد و نقطه اعشار را بپذیر
 //-----------------------------------------------------------------------------------------------//
-document.querySelectorAll('.bf-number-input').forEach(s => {
-    s.addEventListener('input', function () {
-        addMaxNumberLimit(this.id);
+document.querySelectorAll(".bf-number-input").forEach((field) => {
+    field.addEventListener("input", function () {
+        // ابتدا فرمت ورودی را اصلاح کن
         addNumberFormat(this.id);
+
+        // سپس محدودیت حداکثر را بررسی کن
+        addMaxNumberLimit(this.id);
     });
 });
 
 //-----------------------------------------------------------------------------------------------//
-// اگه عدد بزرگتر از data-maxnumber شد تبدیلش کن به data-maxnumber
+// بررسی معتبر بودن عدد صحیح یا اعشاری
+// مثال معتبر: 12، 12.5، 0.25
+// مثال نامعتبر: 12.، .5، 12.5.3
+//-----------------------------------------------------------------------------------------------//
+export function isValidDecimal(value) {
+    return /^\d+(?:\.\d+)?$/.test(value);
+}
+
+//-----------------------------------------------------------------------------------------------//
+// بررسی و نمایش خطای عدد اعشاری نامعتبر
+//-----------------------------------------------------------------------------------------------//
+function checkDecimalError(field) {
+    const value = field.value;
+
+    // فیلد خالی را اعتبارسنجی اجباری بررسی می‌کند
+    if (value === "") return true;
+
+    if (!isValidDecimal(value)) {
+        showNumberError(
+            field,
+            `${getFieldTitle(field)} باید یک عدد صحیح یا اعشاری معتبر باشد`,
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+//-----------------------------------------------------------------------------------------------//
+// تبدیل اعداد فارسی و عربی به انگلیسی و حذف کاراکترهای غیرمجاز
+// فقط یک نقطه اعشار مجاز است
+//-----------------------------------------------------------------------------------------------//
+function addNumberFormat(id) {
+    const field = document.getElementById(id);
+
+    if (!field) return;
+
+    let value = field.value
+        // اعداد عربی به انگلیسی
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+        // اعداد فارسی به انگلیسی
+        .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        // حذف کاراکترهای غیرمجاز
+        .replace(/[^0-9.]/g, "");
+
+    // فقط اولین نقطه اعشار باقی بماند
+    const dotIndex = value.indexOf(".");
+
+    if (dotIndex !== -1) {
+        value =
+            value.slice(0, dotIndex + 1) +
+            value.slice(dotIndex + 1).replace(/\./g, "");
+    }
+
+    field.value = value;
+}
+
+//-----------------------------------------------------------------------------------------------//
+// اگر مقدار از data-maxnumber بیشتر شد، آن را به حداکثر محدود کن
 //-----------------------------------------------------------------------------------------------//
 function addMaxNumberLimit(id) {
     const field = document.getElementById(id);
-    let input_number = Number(field.value);
-    const max_number = Number(field.dataset.maxnumber);
-    if (input_number > max_number) {
-        field.value = max_number;
+
+    if (!field) return;
+
+    const value = field.value;
+    const maxValue = field.dataset.maxnumber;
+
+    // مقدار خالی یا اعشار ناقص را هنگام تایپ تغییر نده
+    if (value === "" || value.endsWith(".")) return;
+
+    // اگر محدودیت حداکثر تعریف نشده، بررسی نکن
+    if (maxValue === undefined || maxValue === "") return;
+
+    const inputNumber = Number(value);
+    const maxNumber = Number(maxValue);
+
+    if (
+        Number.isFinite(inputNumber) &&
+        Number.isFinite(maxNumber) &&
+        inputNumber > maxNumber
+    ) {
+        field.value = String(maxNumber);
     }
 }
 
 //-----------------------------------------------------------------------------------------------//
-// فقط اجازه وارد کردن عدد بده
-//اعداد فارسی و عربی هم به انگلیسی تبدیل کن
-//-----------------------------------------------------------------------------------------------//
-function addNumberFormat(id) {
-    const field = document.getElementById(id);
-    field.value = field.value
-        .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))   // عربی
-        .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))   // فارسی
-        .replace(/[^0-9]/g, '');
-
-}
-//-----------------------------------------------------------------------------------------------//
-// فیلد های ورودی از نوع number رو چک میکنه اگه عدد کمتر از data-minNumber بود خطا میده 
+// بررسی حداقل مقدار با data-minnumber
 //-----------------------------------------------------------------------------------------------//
 function checkMinNumberError(fields) {
-    fields.forEach(field => {
-        const field_id = field.id;
+    fields.forEach((field) => {
+        const minValue = field.dataset.minnumber;
 
-        const field_title_el = document.getElementById(field_id + '-bf-label');
-        const field_error = document.getElementById(field_id + '-bf-error');
-        const field_msg = document.getElementById(field_id + '-bf-msg');
-        const field_title = field_title_el ? field_title_el.innerText : '';
+        // صفر هم می‌تواند حداقل مقدار معتبر باشد
+        if (minValue === undefined || minValue === "") return;
 
-        const input_min_len = Number(field.dataset.minnumber);
-        if (!input_min_len) {
-            return;
-        }
-        const field_value = Number(field.value);
+        const minNumber = Number(minValue);
+        const fieldValue = Number(field.value);
 
-        if (field.value != '' && field_value < input_min_len) {
-            field_error?.classList.remove('hidden');
-            field_error?.classList.add('block');
-            field_msg?.classList.add('hidden');
-            field.classList.add('border-red-400');
-
-            if (field_error) {
-                field_error.innerText = `${field_title} باید بزرگتر از عدد ${input_min_len} باشد`;
-            }
-
+        if (
+            field.value !== "" &&
+            Number.isFinite(minNumber) &&
+            fieldValue < minNumber
+        ) {
+            showNumberError(
+                field,
+                `${getFieldTitle(field)} نباید کمتر از ${minNumber} باشد`,
+            );
         }
     });
 }
 
+//-----------------------------------------------------------------------------------------------//
+// بررسی حداکثر مقدار با data-maxnumber هنگام ثبت فرم
+//-----------------------------------------------------------------------------------------------//
+function checkMaxNumberError(field) {
+    const maxValue = field.dataset.maxnumber;
 
+    if (maxValue === undefined || maxValue === "" || field.value === "") {
+        return;
+    }
+
+    const maxNumber = Number(maxValue);
+    const fieldValue = Number(field.value);
+
+    if (Number.isFinite(maxNumber) && fieldValue > maxNumber) {
+        showNumberError(
+            field,
+            `${getFieldTitle(field)} نباید بزرگتر از ${maxNumber} باشد`,
+        );
+    }
+}
+
+//-----------------------------------------------------------------------------------------------//
+// دریافت عنوان فیلد
+//-----------------------------------------------------------------------------------------------//
+function getFieldTitle(field) {
+    const titleElement = document.getElementById(field.id + "-bf-label");
+
+    return titleElement ? titleElement.innerText : "این فیلد";
+}
+
+//-----------------------------------------------------------------------------------------------//
+// نمایش خطای فیلد عددی
+//-----------------------------------------------------------------------------------------------//
+function showNumberError(field, message) {
+    const fieldError = document.getElementById(field.id + "-bf-error");
+
+    const fieldMsg = document.getElementById(field.id + "-bf-msg");
+
+    fieldError?.classList.remove("hidden");
+    fieldError?.classList.add("block");
+    fieldMsg?.classList.add("hidden");
+    field.classList.add("border-red-400");
+
+    if (fieldError) {
+        fieldError.innerText = message;
+    }
+}
+
+//-----------------------------------------------------------------------------------------------//
+// بررسی اجباری بودن فیلد عددی
+//-----------------------------------------------------------------------------------------------//
 export function addNumberRequire(input_id) {
     const field = document.getElementById(input_id);
-    const field_title_el = document.getElementById(field.id + '-bf-label');
-    const field_error = document.getElementById(field.id + '-bf-error');
-    const field_msg = document.getElementById(field.id + '-bf-msg');
-    const field_title = field_title_el ? field_title_el.innerText : '';
 
-    if (field.value === '') {
-        field_error?.classList.remove('hidden');
-        field_error?.classList.add('block');
-        field_msg?.classList.add('hidden');
-        field.classList.add('border-red-400');
+    if (!field) return;
 
-        if (field_error) {
-            field_error.innerText = `${field_title} را تکمیل کنید`;
-        }
+    if (field.value === "") {
+        showNumberError(field, `${getFieldTitle(field)} را تکمیل کنید`);
     }
 }
