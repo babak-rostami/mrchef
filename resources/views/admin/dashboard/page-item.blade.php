@@ -1,7 +1,8 @@
 <a href="{{ $route }}" class="block relative">
     @if (!empty($badge))
         <span class="absolute -top-2 -left-2 bg-red-500 text-white text-xs font-bold
-                w-6 h-6 rounded-full flex items-center justify-center shadow" aria-label="{{ $badge }} پیام جدید">
+                w-6 h-6 rounded-full flex items-center justify-center shadow"
+            aria-label="{{ $badge }} {{ $badge_label ?? 'پیام جدید' }}">
             {{ $badge }}
         </span>
     @endif

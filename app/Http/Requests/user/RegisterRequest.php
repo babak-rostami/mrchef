@@ -15,6 +15,25 @@ class RegisterRequest extends FormRequest
     }
 
     /**
+     * ایمیل و نام کاربری همیشه lowercase ذخیره میشن (setter توی مدل User)؛ اینجا قبل از
+     * اعتبارسنجی همون نرمال‌سازی رو انجام میدیم تا قانون unique روی همون مقدارِ نهایی چک بشه
+     * (وگرنه روی دیتابیس‌های حساس به حروف بزرگ/کوچک، «Ali@x.com» از unique رد میشد ولی موقع
+     * ذخیره با «ali@x.com» تداخل می‌کرد).
+     */
+    protected function prepareForValidation(): void
+    {
+        $normalized = [];
+
+        foreach (['email', 'username'] as $field) {
+            if (is_string($this->input($field))) {
+                $normalized[$field] = mb_strtolower(trim($this->input($field)));
+            }
+        }
+
+        $this->merge($normalized);
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>

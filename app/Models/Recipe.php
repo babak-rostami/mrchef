@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Observers\RecipeObserver;
-use App\Services\ImageService;
 use App\Traits\Imageable;
 use Babak\Elasticsearch\Traits\ElasticsearchableTrait;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;

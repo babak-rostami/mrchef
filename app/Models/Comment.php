@@ -103,7 +103,7 @@ class Comment extends Model
     public function repliesForDisplay(): HasMany
     {
         return $this->hasMany(Comment::class, 'parent_id')
-            ->with(['user:id,name,username,image', 'replyTo.user:id,name,username,image'])
+            ->with(['user:id,name,username,image,about', 'replyTo.user:id,name,username,image'])
             ->orderBy('created_at');
     }
 

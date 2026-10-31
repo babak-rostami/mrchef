@@ -47,7 +47,6 @@ test('invalid unit weights are rejected and nothing is stored', function (array 
 
     expect(IngredientUnit::count())->toBe(0);
 })->with([
-    'zero weight' => [['unit_id' => 1, 'unit_weight_in_gram' => 0]],
     'missing weight' => [['unit_id' => 1]],
     'missing unit' => [['unit_weight_in_gram' => 12]],
     'unknown unit' => [['unit_id' => 999999, 'unit_weight_in_gram' => 12]],

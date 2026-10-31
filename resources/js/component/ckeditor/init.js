@@ -1,7 +1,3 @@
-import "../../library/ckeditor/ckeditor";
-import "../../library/ckeditor/ckfinder";
-import "../../library/ckeditor/de";
-
 import { CKEDITOR_CONFIG } from "./config";
 import { registerEditor } from "./registry";
 import { giveUniqueId, waitUntilLoaded } from "./utils";

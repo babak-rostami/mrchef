@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Services\ImageService;
 use App\Traits\Imageable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

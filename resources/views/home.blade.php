@@ -21,7 +21,7 @@
         {{-- بنر بالای صفحه --}}
         <section aria-labelledby="home-hero-title" class="relative w-full rounded-3xl overflow-hidden">
             <div class="absolute inset-0">
-                <img src="{{ config('images.ftp_path') . '/files/images/bigloveroast.jpg' }}"
+                <img src="{{ config('images.ftp_path') . '/files/images/bigloveroast.webp' }}"
                     class="w-full h-full object-cover" alt="آشپزی با بهنام رستمی">
                 <div class="absolute inset-0 bg-black/60"></div> <!-- لایه تاریک روی عکس -->
             </div>

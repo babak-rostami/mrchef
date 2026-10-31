@@ -9,7 +9,7 @@ class ImageService
 {
     private string $ext = 'webp';
     private int $quality = 90;
-    private int $thumbWidth = 250;
+    private int $thumbWidth = 400;
 
     /**
      * $hasThumb:

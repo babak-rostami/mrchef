@@ -14,13 +14,19 @@ use App\Http\Controllers\Admin\IngredientUnitController;
 use App\Http\Controllers\Admin\RecipeController;
 use App\Http\Controllers\Admin\RecipeIngredientController;
 use App\Http\Controllers\Admin\UnitController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Frontend\AboutController;
+use App\Http\Controllers\Frontend\AvatarController;
 use App\Http\Controllers\Frontend\CommentController;
 use App\Http\Controllers\Frontend\CommentReactionController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\DashboardController;
+use App\Http\Controllers\Frontend\EmailVerificationController;
+use App\Http\Controllers\Frontend\ProfileController;
 use App\Http\Controllers\Frontend\RecipeController as FrontendRecipeController;
 use App\Http\Controllers\Frontend\SearchController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 
@@ -86,10 +92,24 @@ Route::middleware(['role:admin'])
         Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::delete('messages/{message}', [ContactMessageController::class, 'destroy'])->name('messages.destroy');
 
+        // نظرات یه کاربر: admin.comments.index?user={id} (همین صفحه با فیلتر کاربر)
         Route::get('comments', [AdminCommentController::class, 'index'])->name('comments.index');
         Route::get('comments/{comment}/edit', [AdminCommentController::class, 'edit'])->name('comments.edit');
         Route::put('comments/{comment}', [AdminCommentController::class, 'update'])->name('comments.update');
         Route::delete('comments/{comment}', [AdminCommentController::class, 'destroy'])->name('comments.destroy');
+
+        // مدیریت کاربران (علاوه بر role:admin، با UserPolicy::manage هم چک میشه)
+        Route::prefix('users')
+            ->name('users.')
+            ->middleware('can:manage,' . User::class)
+            ->group(function () {
+                Route::get('/', [AdminUserController::class, 'index'])->name('index');
+                Route::get('/{user}', [AdminUserController::class, 'show'])->name('show');
+                Route::get('/{user}/edit', [AdminUserController::class, 'edit'])->name('edit');
+                Route::put('/{user}', [AdminUserController::class, 'update'])->name('update');
+                Route::post('/{user}/approve', [AdminUserController::class, 'approve'])->name('approve');
+                Route::delete('/{user}/avatar', [AdminUserController::class, 'destroyAvatar'])->name('avatar.destroy');
+            });
     });
 
 //------------------------------------------------------------------------------------
@@ -101,6 +121,37 @@ Route::middleware('auth')->group(function () {
     // ------------------------------comment routes--------------------------------------
     Route::post('comment-store', [CommentController::class, 'store'])->name('comment.store');
 });
+
+//------------------------------------------------------------------------------------
+//-------------------------------user dashboard routes--------------------------------
+//------------------------------------------------------------------------------------
+// میدلور user (UserMiddleware): مهمان به خانه می‌ره (درخواست AJAX → ۴۰۱ JSON).
+// همه‌ی این روت‌ها فقط روی «کاربر لاگین‌شده» کار می‌کنن و هیچ id ای از فرانت نمی‌گیرن.
+Route::middleware('user')
+    ->prefix('dashboard')
+    ->name('dashboard.')
+    ->group(function () {
+        Route::get('/', [DashboardController::class, 'index'])->name('index');
+        Route::get('/edit', [DashboardController::class, 'edit'])->name('edit');
+        Route::get('/comments', [DashboardController::class, 'comments'])->name('comments');
+
+        Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        Route::post('/avatar', [AvatarController::class, 'update'])
+            ->middleware('throttle:dashboard-avatar')
+            ->name('avatar.update');
+
+        Route::post('/email-verification/send', [EmailVerificationController::class, 'send'])
+            ->middleware('throttle:email-verification')
+            ->name('email-verification.send');
+    });
+
+// لینک امضاشده‌ی تایید ایمیل. نام استاندارد verification.verify رو لاراول موقع ساخت لینک
+// (VerifyEmail::verificationUrl) استفاده می‌کنه. امضا و زمان اعتبار توی کنترلر بررسی میشه
+// تا به‌جای صفحه‌ی ۴۰۳ خام، پیام فارسی مناسب نشون بدیم.
+Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->middleware('user')
+    ->name('verification.verify');
 
 //------------------------------------------------------------------------------------
 //----------------auth user can not access this routes--------------------------------

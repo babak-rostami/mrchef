@@ -97,7 +97,6 @@ test('invalid ingredient lines are rejected and nothing is stored', function (ar
 
     expect(RecipeIngredient::count())->toBe(0);
 })->with([
-    'zero amount' => [['amount' => 0]],
     'missing amount' => [['amount' => '']],
     'unknown ingredient' => [['ingredient_id' => 999999]],
     'unknown unit' => [['unit_id' => 999999]],

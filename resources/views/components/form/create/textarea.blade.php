@@ -9,7 +9,7 @@
     @endif
 
     <textarea name="{{ $name }}" id="{{ $id }}" @isset($roles['max-len']) maxlength="{{ $roles['max-len'] }}" @endisset
-        placeholder="{{ $placeholder }}" class="w-full border rounded-lg px-3 py-2 mt-1 h-28 focus:outline-none focus:ring focus:border-blue-400
+        placeholder="{{ $placeholder }}" class="w-full border rounded-lg px-3 py-2 mt-1 h-28 focus:outline-none border-gray-200 focus:border-blue-400
         bf-input bf-textarea {{ $required ? 'bf-is-required' : '' }}
                @isset($roles['min-len']) bf-min-length @endisset" @isset($roles['min-len'])
             data-minlength="{{ $roles['min-len'] }}" @endisset>{{ old($name) }}</textarea>

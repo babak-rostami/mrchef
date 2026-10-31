@@ -40,8 +40,8 @@ test('upload stores a webp image and its thumbnail under date folders', function
 
     // خروجی واقعاً webp و کوچک‌شده‌ی پیش‌فرض (۴۰۰px)، تامبنیل ۲۰۰px
     expect(storedImageInfo($path)[2])->toBe(IMAGETYPE_WEBP)
-        ->and(storedImageInfo($path)[0])->toBe(400)
-        ->and(storedImageInfo("{$this->folder}/my-cake-thumb.webp")[0])->toBe(200);
+        ->and(storedImageInfo($path)[0])->toBe(600)
+        ->and(storedImageInfo("{$this->folder}/my-cake-thumb.webp")[0])->toBe(400);
 });
 
 test('the thumbnail path written by upload is the one Imageable computes for models', function () {

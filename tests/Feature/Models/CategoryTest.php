@@ -19,6 +19,7 @@ test('creating a category stores exactly the fillable fields', function () {
         'id' => $category->id,
         'name' => $data['name'],
         'name_en' => $data['name_en'],
+        'title' => $data['title'],
         'slug' => $data['slug'],
         'description' => $data['description'],
     ]);

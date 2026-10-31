@@ -17,6 +17,7 @@ function validCategoryPayload(array $overrides = []): array
     return array_merge([
         'name' => 'کیک‌ها',
         'name_en' => 'cakes',
+        'title' => 'کیک‌ها',
         'slug' => 'cakes-and-desserts',
         'description' => 'دستور پخت انواع کیک و دسر خانگی',
     ], $overrides);
@@ -64,6 +65,7 @@ test('updating a category changes its content and leaves the slug alone when non
     put(route('admin.category.update', $category->slug), [
         'name' => 'نام جدید',
         'name_en' => 'new name',
+        'title' => 'نام جدید',
         'description' => 'توضیح جدید دسته‌بندی',
         'parent_id' => $parent->id,
     ])
@@ -84,6 +86,7 @@ test('a category slug can not be changed through an update request', function ()
     put(route('admin.category.update', $category->slug), [
         'name' => 'نام جدید',
         'name_en' => 'new name',
+        'title' => 'نام جدید',
         'description' => 'توضیح جدید دسته‌بندی',
         'slug' => 'hacked-category-slug',
     ])->assertSessionHas('success');
@@ -101,6 +104,7 @@ test('updating a category that does not exist redirects to the list with an erro
     put(route('admin.category.update', 'no-such-category'), [
         'name' => 'نام جدید',
         'name_en' => 'new name',
+        'title' => 'نام جدید',
         'description' => 'توضیح جدید دسته‌بندی',
     ])
         ->assertRedirect(route('admin.category.index'))

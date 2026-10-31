@@ -46,6 +46,10 @@ export default defineConfig({
                 //----------------------- comment ------------------------------
                 "resources/js/comment/edit.js",
 
+                //--------------------------users (admin)-----------------------
+                "resources/js/user-admin/index.js",
+                "resources/js/user-admin/edit.js",
+
                 //-------------------------library------------------------------
                 "resources/css/component/ckeditor/index.css",
 
@@ -60,6 +64,9 @@ export default defineConfig({
                 "resources/js/frontend/recipe/index.js",
                 "resources/css/frontend/recipe/show.css",
                 "resources/js/frontend/recipe/show.js",
+                //-------------------------user dashboard----------------------
+                "resources/js/dashboard/index.js",
+                "resources/js/dashboard/edit.js",
             ],
             refresh: true,
         }),

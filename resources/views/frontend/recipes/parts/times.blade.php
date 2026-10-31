@@ -17,7 +17,7 @@
         </dd>
     </div>
 
-    {{-- زمان کل پخت --}}
+    {{-- زمان پخت --}}
     <div
         class="group flex flex-col items-center justify-center bg-white rounded-2xl p-3 sm:p-4 border border-stone-100 shadow-[0_2px_12px_-2px_rgba(0,0,0,0.04)] hover:shadow-md hover:shadow-green-500/10 hover:border-green-200/70 hover:-translate-y-1 transition-all duration-300 ease-out">
         <div
@@ -29,7 +29,7 @@
                     d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
             </svg>
         </div>
-        <dt class="text-[11px] sm:text-xs font-medium text-stone-600 mb-0.5 sm:mb-1">زمان کل</dt>
+        <dt class="text-[11px] sm:text-xs font-medium text-stone-600 mb-0.5 sm:mb-1">زمان پخت</dt>
         <dd class="text-sm sm:text-base font-black text-stone-900 group-hover:text-green-800 transition-colors">
             {{ $recipe->time_cook }} <span class="text-[11px] sm:text-xs font-normal text-stone-600">دقیقه</span>
         </dd>

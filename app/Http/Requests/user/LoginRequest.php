@@ -15,6 +15,16 @@ class LoginRequest extends FormRequest
     }
 
     /**
+     * ایمیل‌ها lowercase ذخیره میشن؛ ورودی هم قبل از اعتبارسنجی (و Auth::attempt) همین‌طور میشه.
+     */
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('email'))) {
+            $this->merge(['email' => mb_strtolower(trim($this->input('email')))]);
+        }
+    }
+
+    /**
      * Get the validation rules that apply to the request.
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>

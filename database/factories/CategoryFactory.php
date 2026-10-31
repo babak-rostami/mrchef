@@ -22,6 +22,7 @@ class CategoryFactory extends Factory
         return [
             'name' => $name,
             'name_en' => $name,
+            'title' => $name,
             'slug' => Str::slug($name) . uniqid(),
             'description' => $this->faker->sentence(10),
             'body' => $this->faker->paragraph(),

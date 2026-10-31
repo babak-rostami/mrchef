@@ -15,7 +15,7 @@ class Category extends Model
 
     public const IMAGE_DIRECTORY = 'category/images';
     public const IMAGE_UPLOAD_OPTIONS = [
-        'width'   => 300,
+        'width'   => 600,
         'format'  => 'webp',
         'quality' => 90,
         'has_thumb' => true

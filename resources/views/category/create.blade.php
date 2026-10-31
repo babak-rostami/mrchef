@@ -74,4 +74,7 @@
 
 @push('scripts')
     @vite(['resources/js/category/create.js'])
+    <script src="https://dl.becharkh.com/chef_files/files/library/ckeditor/ckeditor.js"></script>
+    <script src="https://dl.becharkh.com/chef_files/files/library/ckeditor/ckfinder/ckfinder.js"></script>
+    <script src="https://dl.becharkh.com/chef_files/files/library/ckeditor/lang/de.js"></script>
 @endpush

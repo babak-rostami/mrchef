@@ -63,6 +63,16 @@
                 'desc' => 'ویرایش و حذف نظرات کاربران',
             ])
 
+            <!-- کاربران: نشان = تعداد کاربرانی که اطلاعاتشون رو عوض کردن و منتظر بررسی‌ان -->
+            @include('admin.dashboard.page-item', [
+                'route' => route('admin.users.index'),
+                'icon_class' => 'fa fa-users',
+                'title' => 'کاربران',
+                'desc' => 'جستجو، بررسی، تایید و ویرایش کاربران',
+                'badge' => $pendingUsersCount > 0 ? $pendingUsersCount : null,
+                'badge_label' => 'کاربر در انتظار بررسی',
+            ])
+
         </div>
     </div>
 

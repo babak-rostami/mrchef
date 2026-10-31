@@ -64,7 +64,7 @@ class CommentService
 
         $comments = $model->comments()
             ->whereNull('parent_id')
-            ->with('user:id,name,username,image')
+            ->with('user:id,name,username,image,about')
             ->orderBy('created_at', 'desc')
             ->offset($offset)
             ->limit(Comment::PER_PAGE + 1)

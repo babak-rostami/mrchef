@@ -45,29 +45,27 @@
 
         </ul>
 
-        {{-- Profile --}}
+        {{-- Profile
+        مهمان: مودال ورود؛ کاربر لاگین‌شده: داشبورد. همین منطق دقیقاً توی منوی پایین موبایل هم هست
+        (components/mobile/bottom-nav.blade.php). خروج از حساب داخل داشبورده. --}}
         <div class="relative">
-
-            {{-- Avatar --}}
-            <button id="profile-toggle" type="button" aria-haspopup="true" aria-expanded="false"
-                aria-controls="profile-dropdown" aria-label="منوی حساب کاربری" class="w-10 h-10 rounded-full overflow-hidden
-                       hover:scale-105
-                       transition flex items-center justify-center bg-white cursor-pointer">
-
-                @auth('user')
-                    <img src="{{ auth('user')->user()->thumb_url ?? config('images.ftp_path') . '/files/icon/profile2-40.png' }}"
+            @auth('user')
+                <a href="{{ route('dashboard.index') }}" aria-label="حساب کاربری و داشبورد"
+                    class="w-10 h-10 rounded-full overflow-hidden hover:scale-105 transition flex items-center justify-center bg-white">
+                    <img data-user-avatar="thumb" src="{{ auth('user')->user()->thumb_url }}"
                         alt="عکس پروفایل {{ auth('user')->user()->name }}" class="w-full h-full object-cover">
-                @else
-                    {{-- id="login-btn" رو اضافه کردم؛ menu.js از قبل دنبال همین آیدی می‌گشت
-                    تا قبل از باز کردن مودال ورود، دراپ‌داون رو ببنده --}}
-                    <svg id="login-btn" onclick="openModal('user-login')" class="w-6 h-6 text-emerald-600" fill="none"
-                        stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                </a>
+            @else
+                <button type="button" onclick="openModal('user-login')" aria-label="ورود یا ثبت‌نام"
+                    class="w-10 h-10 rounded-full overflow-hidden hover:scale-105 transition flex items-center justify-center bg-white cursor-pointer">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M5.121 17.804A9 9 0 1118.88 6.196 9 9 0 015.12 17.804z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                @endauth
-            </button>
+                </button>
+            @endauth
         </div>
 
     </nav>

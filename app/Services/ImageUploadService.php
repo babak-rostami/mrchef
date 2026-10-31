@@ -34,7 +34,7 @@ class ImageUploadService
     /** @var array<string,mixed> */
     protected array $defaults = [
         'disk'          => null,     // null => config('images.disk')
-        'width'         => 400,      // عرض نهایی (px) — ارتفاع خودکار
+        'width'         => 600,      // عرض نهایی (px) — ارتفاع خودکار
         'height'        => null,     // اگر همراه width بیاید، داخل کادر جا می‌شود (بدون کراپ)
         'format'        => 'webp',   // webp | jpg | png | null (حفظ فرمت اصلی)
         'quality'       => 90,       // 1..100 (روی png بی‌اثر است)
@@ -50,7 +50,7 @@ class ImageUploadService
         'has_thumb'     => true,     // اگه true باشه یه تامبنیل با همون اسم با پسوند -thumb میسازه
     ];
 
-    protected const THUMB_WIDTH = 350;
+    protected const THUMB_WIDTH = 400;
 
     public function __construct(?ImageManagerInterface $manager = null)
     {

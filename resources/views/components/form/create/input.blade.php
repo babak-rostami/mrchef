@@ -11,7 +11,7 @@
     <input type="text" name="{{ $name }}" id="{{ $id }}" placeholder="{{ $placeholder }}"
         value="{{ old($id) }}" @isset($roles['max-len']) maxlength="{{ $roles['max-len'] }}" @endisset
         @isset($roles['min-len']) data-minlength="{{ $roles['min-len'] }}" @endisset
-        class="w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring focus:border-blue-400
+        class="w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none border-gray-200 focus:border-blue-400
         bf-input-text
         {{ $required ? 'bf-is-required' : '' }}
         @isset($roles['slug'])) bf-input-slug @endisset

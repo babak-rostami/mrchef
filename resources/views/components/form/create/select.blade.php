@@ -19,7 +19,7 @@
     </label>
 
     <select name="{{ $name }}" id="{{ $name }}"
-        class="bf-input bf-select w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring focus:border-primary
+        class="bf-input bf-select w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none border-gray-200 focus:border-primary
         {{ $required ? 'bf-is-required' : '' }}">
         {{-- default option --}}
         @if ($default)

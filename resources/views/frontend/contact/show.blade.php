@@ -180,7 +180,8 @@
                         <div class="flex-1 min-w-0 text-right">
                             <span class="block text-[11px] text-stone-600">کانال اطلاع‌رسانی تلگرام</span>
                             <span
-                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-sky-600 transition-colors">بهنام رستمی</span>
+                                class="font-bold text-stone-900 text-xs sm:text-sm truncate block group-hover:text-sky-600 transition-colors">بهنام
+                                رستمی</span>
                         </div>
                     </a>
 

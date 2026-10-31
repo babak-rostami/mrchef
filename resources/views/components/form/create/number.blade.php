@@ -9,7 +9,7 @@
     </label>
 
     <input type="text" id="{{ $id }}" name="{{ $name }}"
-        class="w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none focus:ring focus:border-primary bf-number-input bf-input
+        class="w-full border rounded-lg px-3 py-2 mt-1 focus:outline-none border-gray-200 focus:border-primary bf-number-input bf-input
         {{ $required ? 'bf-is-required' : '' }}"
         placeholder="{{ $placeholder }}" value="{{ old($name) }}"
         @isset($roles['min-number']) data-minnumber="{{ $roles['min-number'] }}" @endisset
