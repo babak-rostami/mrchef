@@ -66,7 +66,7 @@ class SitemapController extends Controller
             $recipes = Recipe::active()
                 ->whereBetween('id', [$minId, $maxId])
                 ->orderBy('id')
-                ->get(['slug', 'updated_at']);
+                ->get(['slug', 'updated_at', 'image', 'title', 'description']);
 
             return view('sitemap.recipes', compact('recipes'))->render();
         });

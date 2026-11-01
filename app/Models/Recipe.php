@@ -45,7 +45,7 @@ class Recipe extends Model
      * جابه‌جا بشن — دقیقاً همون چیزی که نباید اتفاق بیفته.
      * @see \App\Http\Controllers\Frontend\SitemapController
      */
-    public const SITEMAP_CHUNK_SIZE = 1000;
+    public const SITEMAP_CHUNK_SIZE = 5000;
 
     protected $fillable = ['category_id', 'user_id', 'title', 'slug', 'description', 'body', 'status', 'image', 'time_prepare', 'time_cook', 'servings', 'aparat_url', 'display_title', 'display_body'];
 
@@ -68,7 +68,7 @@ class Recipe extends Model
 
     public static function elasticsearchIndex(): string
     {
-        return 'recipes';
+        return 'behnamchef_recipes';
     }
 
     public function editorImages(): MorphMany

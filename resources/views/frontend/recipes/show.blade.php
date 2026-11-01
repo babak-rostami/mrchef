@@ -41,7 +41,7 @@
                 </section>
             @else
                 <div class="flex mt-8 justify-center">
-                    <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
+                    <img loading="lazy" src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
                         class="w-[500px] max-w-full h-auto rounded-2xl hover:scale-105 duration-300">
                 </div>
             @endif
@@ -56,7 +56,7 @@
 
             @if ($recipe->aparat_url)
                 <div class="flex mt-8 justify-center">
-                    <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
+                    <img loading="lazy" src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}"
                         class="w-[500px] max-w-full h-auto rounded-2xl hover:scale-105 duration-300">
                 </div>
             @endif

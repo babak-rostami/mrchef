@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Recipe;
 use App\Services\ckeditor\CkeditorService;
 use App\Services\ImageUploadService;
+use Babak\Elasticsearch\Facades\Elasticsearch;
 use Illuminate\Support\Str;
 
 class RecipeController extends Controller
@@ -48,7 +49,9 @@ class RecipeController extends Controller
 
         $data['user_id'] = auth('user')->id();
 
-        Recipe::create($data);
+        $recipe = Recipe::create($data);
+
+        Elasticsearch::sync($recipe);
 
         return redirect()->route('admin.recipes.index')->with('success', 'رسپی با موفقیت ثبت شد');
     }
@@ -75,6 +78,9 @@ class RecipeController extends Controller
             return back()->with('error', 'رسپی پیدا نشد');
         }
 
+        $titleChanged = isset($data['title']) &&
+            $recipe->title !== $data['title'];
+
         if ($request->hasFile('image')) {
             $path = $this->images->replace(
                 $request->file('image'),
@@ -87,6 +93,12 @@ class RecipeController extends Controller
 
         $recipe->update($data);
 
+        if ($titleChanged) {
+            Elasticsearch::update($recipe, [
+                'title' => $recipe->title,
+            ]);
+        }
+
         return redirect()->route('admin.recipes.index')->with('success', 'تغییرات با موفقیت ثبت شد');
     }
 
@@ -98,7 +110,10 @@ class RecipeController extends Controller
             return back()->with('error', 'رسپی وجود ندارد');
         }
 
+        Elasticsearch::delete($recipe);
+
         $recipe->delete();
+
 
         return redirect()->route('admin.recipes.index')->with('success', 'رسپی با موفقیت حذف شد');
     }

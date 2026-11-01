@@ -110,7 +110,7 @@
 
         {{-- about site mrchef --}}
         <section aria-label="معرفی Mrchef" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
-            <img src="{{ config('images.ftp_path') . '/files/images/behnam.jpg' }}" alt="آشپزخونه بهنام"
+            <img loading="lazy" src="{{ config('images.ftp_path') . '/files/images/behnam.jpg' }}" alt="آشپزخونه بهنام"
                 class="w-full object-contain rounded-2xl
                                                                                                                                                                     hover:scale-95 duration-300">
             <div
