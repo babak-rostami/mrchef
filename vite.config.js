@@ -67,6 +67,7 @@ export default defineConfig({
                 //-------------------------user dashboard----------------------
                 "resources/js/dashboard/index.js",
                 "resources/js/dashboard/edit.js",
+                "resources/js/dashboard/messengers.js",
             ],
             refresh: true,
         }),

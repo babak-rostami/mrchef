@@ -23,6 +23,7 @@ use App\Http\Controllers\Frontend\CommentReactionController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\DashboardController;
 use App\Http\Controllers\Frontend\EmailVerificationController;
+use App\Http\Controllers\Frontend\MessengerLinkController;
 use App\Http\Controllers\Frontend\ProfileController;
 use App\Http\Controllers\Frontend\RecipeController as FrontendRecipeController;
 use App\Http\Controllers\Frontend\SearchController;
@@ -144,6 +145,14 @@ Route::middleware('user')
         Route::post('/email-verification/send', [EmailVerificationController::class, 'send'])
             ->middleware('throttle:email-verification')
             ->name('email-verification.send');
+
+        // اعلان‌ها و راه‌های ارتباطی (اتصال تلگرام و بله). provider عمداً بدون قید روت
+        // تعریف شده؛ مقدار نامعتبرش توی کنترلر ۴۰۴ میده، بعد از چک ورود کاربر.
+        Route::get('/notifications', [DashboardController::class, 'notifications'])->name('notifications');
+
+        Route::post('/notifications/{provider}/link', [MessengerLinkController::class, 'store'])
+            ->middleware('throttle:messenger-link')
+            ->name('messengers.link');
     });
 
 // لینک امضاشده‌ی تایید ایمیل. نام استاندارد verification.verify رو لاراول موقع ساخت لینک

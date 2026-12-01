@@ -7,6 +7,7 @@ use App\Http\Requests\user\LoginRequest;
 use App\Http\Requests\user\RegisterRequest;
 use App\Mail\ForgotPasswordMail;
 use App\Models\User;
+use App\Services\Messenger\SiteNotifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ class UserController extends Controller
         return view('user.register');
     }
 
-    public function register(RegisterRequest $request): JsonResponse
+    public function register(RegisterRequest $request, SiteNotifier $notifier): JsonResponse
     {
         $data = $request->validated();
 
@@ -34,6 +35,9 @@ class UserController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        // اعلان به ادمین‌ها (Queue؛ شکستش هیچ‌وقت ثبت‌نام رو خراب نمی‌کنه)
+        $notifier->userRegistered($user);
 
         return response()->json([
             'success' => true,

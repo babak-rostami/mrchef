@@ -1,4 +1,4 @@
-
+@import "../../bslider/index.css";
 @import "../../component/comment/index.css";
 
 /* ========================================
@@ -43,7 +43,9 @@
     text-decoration: underline;
     text-decoration-color: #c4cfba;
     text-underline-offset: 4px;
-    transition: color 200ms, text-decoration-color 200ms;
+    transition:
+        color 200ms,
+        text-decoration-color 200ms;
 }
 
 #recipe-body a:hover {
@@ -144,7 +146,9 @@
     border: 1px solid rgba(0, 0, 0, 0.04);
     box-shadow: 0 5px 20px rgba(48, 55, 40, 0.07);
 
-    transition: transform 250ms ease, box-shadow 250ms ease;
+    transition:
+        transform 250ms ease,
+        box-shadow 250ms ease;
 }
 
 @media (hover: hover) {

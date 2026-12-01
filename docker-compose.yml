@@ -16,6 +16,13 @@ x-general-worker: &general-worker
   command: >
     php artisan queue:work --queue=default --tries=3 --timeout=120 --max-jobs=100 --max-time=3600
 
+# Worker اختصاصی ربات‌های تلگرام و بله: اعلان‌های سایت و پاسخ‌های ربات فقط روی صف «bot» میان.
+# نام صف از config('messenger.queue') / MESSENGER_QUEUE میاد؛ اگه اون رو عوض کردی، این‌جا هم عوض کن.
+x-bot-worker: &bot-worker
+  <<: *queue-worker
+  command: >
+    php artisan queue:work --queue=bot --tries=3 --timeout=60 --max-jobs=100 --max-time=3600
+
 services:
   app:
     build:
@@ -51,6 +58,10 @@ services:
   queue-general:
     <<: *general-worker
     container_name: cooking-queue-general
+
+  queue-bot:
+    <<: *bot-worker
+    container_name: cooking-queue-bot
 
   redis:
     image: redis:8.8

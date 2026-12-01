@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('unit_id');
             $table->unsignedBigInteger('ingredient_id');
-            $table->unsignedMediumInteger('unit_weight_in_gram');
+            $table->decimal('unit_weight_in_gram', 8, 2)->unsigned();
             $table->timestamps();
 
             $table->foreign('unit_id')->references('id')->on('units')->onDelete('cascade');

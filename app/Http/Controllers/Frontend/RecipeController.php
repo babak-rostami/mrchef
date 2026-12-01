@@ -50,11 +50,12 @@ class RecipeController extends Controller
         if (! $isPublished && ! auth('user')->user()?->hasRole('admin')) {
             abort(404);
         }
+        $categories = Category::all();
 
         $ingredients = $recipe->ingredientsWithUnit;
         [$comments, $hasMoreComments] = $this->commentService->getTopLevelComments('recipe', $recipe->id);
         $recipeSchema = RecipeSchema::build($recipe, $ingredients);
 
-        return view('frontend.recipes.show', compact('recipe', 'comments', 'hasMoreComments', 'ingredients', 'recipeSchema'));
+        return view('frontend.recipes.show', compact('recipe', 'comments', 'categories', 'hasMoreComments', 'ingredients', 'recipeSchema'));
     }
 }

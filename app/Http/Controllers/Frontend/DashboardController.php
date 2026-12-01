@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\comment\UserCommentService;
 use App\Services\EmailVerificationService;
+use App\Services\Messenger\MessengerLinkService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +21,7 @@ class DashboardController extends Controller
     public function __construct(
         private EmailVerificationService $emailVerification,
         private UserCommentService $userComments,
+        private MessengerLinkService $messengers,
     ) {}
 
     public function index(Request $request): View
@@ -53,7 +55,21 @@ class DashboardController extends Controller
     }
 
     /**
-     * داده‌ی مشترکِ همه‌ی صفحات داشبورد (هشدار تایید ایمیل توی همه‌ی صفحات نشون داده میشه).
+     * «اعلان‌ها و راه‌های ارتباطی»: کارت تلگرام و بله. وضعیت اتصال از دیتابیس خونده میشه.
+     */
+    public function notifications(Request $request): View
+    {
+        $user = $request->user();
+
+        return view('dashboard.notifications', $this->baseData($user) + [
+            'messengers' => $this->messengers->overview($user),
+            'linkTtl' => $this->messengers->tokenTtlMinutes(),
+        ]);
+    }
+
+    /**
+     * داده‌ی مشترکِ همه‌ی صفحات داشبورد (هشدار تایید ایمیل و هشدار «اعلان‌ها فعال نیستند»
+     * توی همه‌ی صفحات نشون داده میشن).
      *
      * @return array<string, mixed>
      */
@@ -64,6 +80,7 @@ class DashboardController extends Controller
             'emailVerifyRemaining' => $user->hasVerifiedEmail()
                 ? 0
                 : $this->emailVerification->remainingSeconds($user),
+            'hasMessengerAccount' => $user->messengerAccounts()->exists(),
         ];
     }
 }

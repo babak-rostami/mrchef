@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use App\Services\Messenger\SiteNotifier;
 use Illuminate\Http\UploadedFile;
 use Throwable;
 
@@ -20,12 +21,16 @@ use Throwable;
  */
 class AvatarService
 {
-    public function __construct(private ImageUploadService $images) {}
+    public function __construct(
+        private ImageUploadService $images,
+        private SiteNotifier $notifier,
+    ) {}
 
     public function replace(User $user, UploadedFile $file): void
     {
         $oldPath = $user->image;
         $oldThumbPath = $oldPath ? $user->thumb_path : null;
+        $wasPending = (int) $user->profile_review_status === User::PROFILE_REVIEW_PENDING;
 
         $newPath = $this->images->upload(
             $file,
@@ -50,6 +55,11 @@ class AvatarService
         if ($oldPath && $oldPath !== $newPath) {
             $this->images->delete($oldPath);
             $this->images->delete($oldThumbPath);
+        }
+
+        // فقط لحظه‌ی «ورود به صف بررسی» به ادمین‌ها خبر میدیم
+        if (! $wasPending) {
+            $this->notifier->profileAwaitingReview($user);
         }
     }
 

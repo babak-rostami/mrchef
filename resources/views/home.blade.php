@@ -29,7 +29,7 @@
                 {{-- h1 صفحه اصلی، قبلاً h2 بود و اصلاً h1 توی این صفحه نبود --}}
                 <h1 id="home-hero-title"
                     class="text-3xl md:text-5xl drop-shadow-2xl font-black mb-4 text-center md:text-right">
-                    بهشت زیر دست آشپزهاست و بس
+                    بهشت زیر دست آشپزهاست
                 </h1>
                 <p class="text-lg md:text-xl max-w-2xl opacity-95 mb-8 text-center md:text-right leading-relaxed">
                     با ساده‌ترین مواد، خوشمزه‌ترین خاطره‌ها رو بسازید.
@@ -49,12 +49,12 @@
             <header class="mb-2">
                 <h2 id="weekly-recipes-title"
                     class="flex items-center gap-2 text-2xl font-black tracking-tight text-stone-900 sm:text-3xl">
-                    رسپی‌های این هفته
+                    رسپی های این هفته
                     <span class="select-none text-lg text-amber-500" aria-hidden="true">✦</span>
                 </h2>
 
                 <p class="mt-1 text-sm text-stone-500 sm:text-base">
-                    جدیدترین دستورپخت‌های منتشر شده
+                    جدیدترین دستور پخت‌های منتشر شده
                 </p>
             </header>
 

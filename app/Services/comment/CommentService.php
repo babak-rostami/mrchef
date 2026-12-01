@@ -5,12 +5,15 @@ namespace App\Services\comment;
 use App\Http\Requests\comment\StoreRequest;
 use App\Models\Comment;
 use App\Models\Recipe;
+use App\Services\Messenger\SiteNotifier;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 class CommentService
 {
+    public function __construct(private SiteNotifier $notifier) {}
+
     public function storeComment(StoreRequest $request): Comment
     {
         $model = $this->getModelByPage($request->object_page, $request->object_id);
@@ -20,7 +23,12 @@ class CommentService
             'body' => $request->body,
         ]);
 
-        return $comment->load('user');
+        $comment->load('user');
+
+        // اعلان به ادمین‌ها (Queue؛ شکستش هیچ‌وقت ثبت نظر رو خراب نمی‌کنه)
+        $this->notifier->commentPosted($comment);
+
+        return $comment;
     }
 
     public function storeReply(StoreRequest $request): Comment
@@ -45,6 +53,9 @@ class CommentService
         $reply = Comment::create($data);
 
         $this->incrementReplyCount($data['parent_id']);
+
+        // اعلان به صاحب کامنت/پاسخی که بهش جواب داده شد (و ادمین‌ها)
+        $this->notifier->replyPosted($reply, $parentComment);
 
         return $reply->load(['user', 'replyTo.user']);
     }

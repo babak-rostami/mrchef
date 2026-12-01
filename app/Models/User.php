@@ -105,6 +105,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Comment::class);
     }
 
+    /**
+     * حساب‌های تلگرام/بله‌ی متصل‌شده (برای دریافت اعلان). حداکثر یکی برای هر پیام‌رسان.
+     */
+    public function messengerAccounts(): HasMany
+    {
+        return $this->hasMany(MessengerAccount::class);
+    }
+
     public function defaultImage(): string
     {
         return config('images.ftp_path') . '/files/icon/profile2-40.png';
