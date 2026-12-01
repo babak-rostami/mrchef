@@ -23,6 +23,7 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'priority' => 'required|numeric|min:1',
             'name' => 'required|string|max:40',
             'title' => 'required|string|max:40',
             'name_en' => 'required|string|max:40',

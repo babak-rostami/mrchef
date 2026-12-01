@@ -50,7 +50,7 @@ class RecipeController extends Controller
         if (! $isPublished && ! auth('user')->user()?->hasRole('admin')) {
             abort(404);
         }
-        $categories = Category::all();
+        $categories = Category::orderBy('priority')->get();
 
         $ingredients = $recipe->ingredientsWithUnit;
         [$comments, $hasMoreComments] = $this->commentService->getTopLevelComments('recipe', $recipe->id);

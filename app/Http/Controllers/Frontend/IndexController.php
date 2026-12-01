@@ -12,7 +12,7 @@ class IndexController extends Controller
 
     public function home(): View
     {
-        $categories = Category::all();
+        $categories = Category::orderBy('priority')->get();
         $recipes = Recipe::latest()->active()->get();
 
         //اولین رسپی رو بزرگ میخوام نشون بدم توی لیست دیگه نشون نده

@@ -29,6 +29,11 @@
                         msg="برای نمایش بهتر سایز عکس 1*1 انتخاب کنید" :src="$category->image_url" />
                 </div>
 
+                {{-- priority --}}
+                <x-form.edit.number name="priority" id="priority" title="اولویت نمایش" :required="true"
+                    placeholder="مثال: 1" msg="اولویت نمایش دسته بندی در پیشنهادات" :value="$category->priority"
+                    :roles="['min-number' => 1, 'max-number' => 100]" />
+
                 {{-- NAME --}}
                 <x-form.edit.input name="name" id="name" title="نام" placeholder="مثال: سوخاری" :required="true"
                     msg="حداکثر 40 کاراکتر برای سئو بهتر" :roles="['max-len' => 40]" :value="$category->name" />

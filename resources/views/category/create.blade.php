@@ -29,6 +29,11 @@
                             accept="image/*" msg="برای نمایش بهتر سایز عکس 1*1 انتخاب کنید" />
                     </div>
 
+                    {{-- priority --}}
+                    <x-form.create.number name="priority" id="priority"
+                        title="اولویت نمایش" :required="true" placeholder="مثال: 1"
+                        msg="اولویت نمایش دسته بندی در پیشنهادات" :roles="['min-number' => 1, 'max-number' => 100]" />
+
                     {{-- NAME --}}
                     <x-form.create.input name="name" id="name" title="نام دسته بندی" placeholder="مثال: کیک"
                         :required="true" msg="حداکثر 40 کاراکتر" :roles="['min-len' => 2, 'max-len' => 40]" />
