@@ -46,13 +46,12 @@
                 'desc' => 'مدیریت واحد های اندازه گیری',
             ])
 
-            <!-- پیام‌های تماس با ما -->
+            <!-- فروشگاه -->
             @include('admin.dashboard.page-item', [
-                'route' => route('admin.messages.index'),
-                'icon_class' => 'fa fa-envelope',
-                'title' => 'پیام‌های تماس',
-                'desc' => 'مشاهده پیام‌های ارسالی کاربران',
-                'badge' => $unreadMessagesCount > 0 ? $unreadMessagesCount : null,
+                'route' => route('admin.shop.products.index'),
+                'icon_class' => 'fa fa-store',
+                'title' => 'فروشگاه',
+                'desc' => 'محصولات، دسته‌بندی‌ها و ویژگی‌ها',
             ])
 
             <!-- نظرات -->
@@ -71,6 +70,15 @@
                 'desc' => 'جستجو، بررسی، تایید و ویرایش کاربران',
                 'badge' => $pendingUsersCount > 0 ? $pendingUsersCount : null,
                 'badge_label' => 'کاربر در انتظار بررسی',
+            ])
+
+            <!-- پیام‌های تماس با ما -->
+            @include('admin.dashboard.page-item', [
+                'route' => route('admin.messages.index'),
+                'icon_class' => 'fa fa-envelope',
+                'title' => 'پیام‌های تماس',
+                'desc' => 'مشاهده پیام‌های ارسالی کاربران',
+                'badge' => $unreadMessagesCount > 0 ? $unreadMessagesCount : null,
             ])
 
         </div>

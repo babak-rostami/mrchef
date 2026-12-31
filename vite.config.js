@@ -53,6 +53,9 @@ export default defineConfig({
                 //-------------------------library------------------------------
                 "resources/css/component/ckeditor/index.css",
 
+                //--------------------------shop--------------------------------
+                "resources/js/shop/admin/form.js",
+
                 //-------------------------------------------------------------
                 //-------------------------for frontend------------------------
                 //-------------------------------------------------------------
@@ -68,6 +71,11 @@ export default defineConfig({
                 "resources/js/dashboard/index.js",
                 "resources/js/dashboard/edit.js",
                 "resources/js/dashboard/messengers.js",
+
+                //-------------------------shop (frontend)---------------------
+                "resources/js/shop/product.js",
+                "resources/js/shop/checkout.js",
+                "resources/js/shop/order.js",
             ],
             refresh: true,
         }),

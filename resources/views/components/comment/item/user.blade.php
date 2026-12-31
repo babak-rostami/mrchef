@@ -2,7 +2,7 @@
 
 <div class="flex items-center gap-2 hover:scale-105 duration-300 cursor-pointer">
 
-    <img alt="عکس {{$user->name}}" loading="lazy" class="rounded-full" src="{{$user->thumb_url}}">
+    <img alt="عکس {{$user->name}}" loading="lazy" class="rounded-full w-10 h-10 object-contain" src="{{$user->thumb_url}}">
 
     <div class="flex flex-col">
         <span class="text-sm font-black">{{$user->username}}</span>

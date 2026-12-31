@@ -10,6 +10,8 @@ use App\Models\Recipe;
 use App\Services\ImageUploadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Models\Shop\Category as ShopCategory;
+use App\Models\Shop\Product as ShopProduct;
 
 class BFCkeditorController extends Controller
 {
@@ -31,6 +33,8 @@ class BFCkeditorController extends Controller
         'recipe' => Recipe::class,
         'category' => Category::class,
         'comment' => Comment::class,
+        'shop_product' => ShopProduct::class,
+        'shop_category' => ShopCategory::class,
     ];
 
     /**

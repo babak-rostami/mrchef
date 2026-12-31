@@ -55,6 +55,11 @@ services:
     networks:
       - cooking-network
 
+  scheduler:
+    <<: *queue-worker
+    container_name: cooking-scheduler
+    command: php artisan schedule:work
+
   queue-general:
     <<: *general-worker
     container_name: cooking-queue-general

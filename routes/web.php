@@ -35,6 +35,8 @@ use Illuminate\Support\Facades\Route;
 //------------------------------all user routes---------------------------------------
 //------------------------------------------------------------------------------------
 
+require base_path('routes/shop.php');
+
 Route::get('/', [IndexController::class, 'home'])->name('home');
 Route::post('/search', [SearchController::class, 'index']);
 
@@ -60,6 +62,8 @@ Route::middleware(['role:admin'])
     ->prefix('admin_page')
     ->name('admin.')
     ->group(function () {
+        require base_path('routes/shop-admin.php');
+
         Route::resource('category', CategoryController::class);
         Route::resource('recipes', RecipeController::class);
         Route::resource('ingredient', IngredientController::class);
